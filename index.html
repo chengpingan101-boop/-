@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="向人科技团队指挥中心 · 真实项目状态快照，非连续监控。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="dark">
+<title>向人科技 · 团队指挥中心</title>
+<style>
+:root {
+ --bg:#090e15;--surface:#101925;--surface2:#141f2e;--surface3:#1a2737;--line:#34455a;
+ --ink:#edf2f8;--muted:#b4c2d3;--soft:#879cb3;--mint:#85e0bd;--cyan:#8cc5ee;
+ --amber:#efcb8a;--red:#ffaaa9;--gray:#c1c8d5;--radius:13px;--max:1430px;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Noto Sans Mono CJK SC",monospace;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#192a3e66,transparent 38%),linear-gradient(#0b111a,#090e15 54%);color:var(--ink);font:15px/1.62 var(--sans);color-scheme:dark}
+body,button,input,select{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
+button:disabled{cursor:wait;opacity:.72}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a4e7d1;outline-offset:3px}
+[hidden]{display:none!important}
+::selection{background:#a7dfcf;color:#111b23}
+.wrap{max-width:var(--max);padding:0 28px;margin:auto}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-header{background:#0b121d;border-bottom:1px solid #304154;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-icon{width:40px;height:40px;border:1px solid #5e778d;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#263c4e,#10202c);font-size:20px;font-weight:700;color:#bbecdb;letter-spacing:-.07em;box-shadow:inset 0 1px 0 #dce9e91c}
+.brand strong{display:block;font-size:1.03rem;font-weight:730;letter-spacing:.04em}
+.brand small{display:block;color:#b9c9d7;font-size:.65rem;letter-spacing:.08em;font-family:var(--mono)}
+.site-nav{display:flex;gap:26px;align-items:center}
+.site-nav a{color:#bccbd8;font-size:.9rem;padding:12px 0;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.header-tag{display:inline-flex;gap:7px;align-items:center;color:#c3dbd5;font-size:.79rem;border:1px solid #4f6e6f;border-radius:6px;background:#152b2b;padding:7px 10px;white-space:nowrap}
+.header-tag::before{content:"";width:7px;height:7px;border:1px solid #9edcc8;border-radius:50%;background:transparent}
+main{padding-top:23px;padding-bottom:36px}
+.heading-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:26px;align-items:center;margin-bottom:18px}
+.eyebrow{display:flex;align-items:center;gap:8px;letter-spacing:.09em;font:650 .72rem/1.5 var(--mono);color:#9fdac8}
+.eyebrow::before{content:"";width:16px;height:1px;background:#95d8c3}
+h1{font-size:clamp(2.0rem,3.2vw,2.92rem);letter-spacing:-.035em;line-height:1.25;margin:7px 0 5px;font-weight:760}
+.intro-copy{color:#bcc9d8;max-width:690px;margin:0;font-size:.94rem}
+.snapshot{position:relative;border:1px solid #42596c;background:linear-gradient(130deg,#192836,#111a27);padding:13px 16px;border-radius:12px;box-shadow:0 8px 28px #03060b40}
+.snapshot-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.snapshot-label{font-size:.76rem;color:#b8c8da}
+.snapshot-time{font:700 1.12rem/1.5 var(--mono);color:#e8f2fa;letter-spacing:-.035em;margin-top:2px;overflow-wrap:anywhere}
+.snapshot-date{display:block;color:#b9c7d5;font-size:.72rem;margin-top:1px}
+.freshness{border:1px solid #4d7f74;border-radius:6px;background:#1c3935;color:#a8edd3;padding:4px 8px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.freshness.stale{border-color:#a78349;background:#3a2a16;color:#ffd998}
+.freshness.unknown{border-color:#995e61;background:#38242a;color:#ffb7b9}
+.snapshot-meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:#becada;font-size:.76rem;margin-top:7px;line-height:1.45}
+.snapshot-meta strong{font-weight:650;color:#e4edf7}
+.snapshot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 12px;border-radius:7px;border:1px solid #607a92;background:#1c2d40;color:#edf4fa;font-size:.83rem;font-weight:700;transition:background .16s,border-color .16s}
+.action:hover{background:#293f56;border-color:#94b8cc}
+.action.primary{background:#a7e3cd;color:#0b211d;border-color:#b5e9d8;box-shadow:inset 0 1px 0 #e9fff770}
+.action.primary:hover{background:#c3f3e1}
+.action .glyph{font-size:1rem;line-height:1}
+.import-label{cursor:pointer}
+.file-input{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0;padding:0}
+.status-message{font-size:.79rem;line-height:1.58;margin:12px 0 15px;padding:9px 12px;background:#172738;color:#cfdfed;border:1px solid #465d76;border-radius:8px;overflow-wrap:anywhere}
+.status-message.error{background:#2a2028;border-color:#976267;color:#ffc4c4}
+.status-message.success{background:#172e2c;border-color:#548479;color:#bdebd9}
+.status-note{color:#b7c5d4;font-size:.75rem;line-height:1.52;margin:6px 0 0}
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(285px,.76fr);gap:15px;align-items:stretch;margin:0 0 20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.2);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #34465a;padding:12px 16px}
+.panel-head h2{font-size:1.07rem;letter-spacing:.01em;margin:0;font-weight:720;line-height:1.36}
+.panel-head .head-meta{font:600 .67rem/1.4 var(--mono);color:#b2c4d7;white-space:nowrap;text-align:right}
+.panel-subtitle{font-size:.75rem;color:#b3c4d4;margin:2px 0 0;line-height:1.4}
+.mission-map{overflow:visible;background:#111c2a}
+.flow-layout{display:grid;grid-template-columns:minmax(118px,.4fr) minmax(0,1fr);gap:26px;padding:18px;position:relative;isolation:isolate;align-items:center;min-height:230px}
+.flow-layout::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#a7c9e50a 1px,transparent 1px),linear-gradient(90deg,#a7c9e50a 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,#000,transparent 94%)}
+.flow-hub-wrap{position:relative;display:grid;place-items:center;height:100%;min-width:0}
+.flow-hub-wrap::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,139px);aspect-ratio:1;border-radius:50%;border:1px dashed #567975;box-shadow:0 0 0 10px #649b9210,0 0 0 22px #649b9208;pointer-events:none}
+.flow-hub-wrap::after{content:"";height:1px;background:linear-gradient(90deg,#7ac4b4,#4b6e79);position:absolute;left:calc(50% + min(38%,55px));right:-24px;top:50%;pointer-events:none}
+.flow-hub{position:relative;z-index:1;width:112px;min-height:112px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 40% 28%,#29434c,#15262d 68%);border:1px solid #93d0bb;color:#edf7f4;box-shadow:0 0 0 5px #8ad5bc16,inset 0 0 22px #92d6ba13,0 5px 18px #050b12b0;transition:border-color .18s,transform .18s}
+.flow-hub:hover{border-color:#c4f3e2;transform:scale(1.025)}
+.flow-hub .hub-kicker{font:650 .65rem/1.5 var(--mono);color:#9ee1c9;letter-spacing:.03em}
+.flow-hub strong{font-size:1rem;line-height:1.3;margin:4px 0;white-space:nowrap;color:#d9f3e8}
+.flow-hub span:last-child{font-size:.68rem;color:#c2d8dc}
+.flow-branches{position:relative;display:grid;gap:9px;padding-left:17px}
+.flow-branches::before{content:"";position:absolute;left:0;top:16.7%;bottom:16.7%;width:1px;background:#526e81}
+.flow-project{position:relative;display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;min-height:63px;width:100%;padding:10px 12px;background:#182638;border:1px solid #51677f;border-radius:8px;box-shadow:inset 0 1px 0 #d3e7fa0a;transition:background .17s,border-color .17s,transform .17s}
+.flow-project::before{content:"";position:absolute;left:-18px;top:50%;width:16px;height:1px;background:#7398a7;pointer-events:none}
+.flow-project:hover,.flow-project[aria-pressed=true]{background:#24364a;border-color:#9ccfc3;transform:translateX(1px)}
+.flow-project .flow-line{width:8px;height:8px;border:2px solid var(--tone,#95dbc5);border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--tone,#95dbc5),transparent 86%)}
+.flow-name{display:block;font-size:.94rem;font-weight:730;line-height:1.3;color:#edf3f9;overflow-wrap:anywhere}
+.flow-phase{display:block;font-size:.76rem;line-height:1.45;color:#b5c8d9;margin-top:2px;overflow-wrap:anywhere}
+.flow-count{font-size:.74rem;color:#c8d8e5;text-align:right;white-space:nowrap}
+.flow-count b{font:700 1.05rem/1.2 var(--mono);color:var(--tone,#9bdac8);display:block}
+.map-foot{border-top:1px solid #34465a;padding:8px 16px;color:#b4c6d7;font-size:.76rem;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.map-foot strong{color:#bfe7d9;font-weight:650}
+.status-board{display:flex;flex-direction:column}
+.status-board .panel-head{border-bottom:1px solid #34465a}
+.total-row{display:flex;align-items:center;gap:16px;margin:14px 15px 11px}
+.total-number{font:750 2.65rem/1 var(--mono);letter-spacing:-.07em;color:#e8f4ef}
+.total-info strong{display:block;font-size:.93rem;color:#eef4f8}
+.total-info small{display:block;font-size:.73rem;color:#b2c2d2}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid #3c5067;background:#3c5067;margin:0 15px;border-radius:8px;overflow:visible}
+.metric{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:9px 11px;min-height:54px;text-align:left;border:0;background:#142335;color:#edf4fa;transition:background .15s;min-width:0}
+.metric:first-child{border-top-left-radius:7px}.metric:nth-child(2){border-top-right-radius:7px}.metric:nth-last-child(2){border-bottom-left-radius:7px}.metric:last-child{border-bottom-right-radius:7px}
+.metric:hover,.metric[aria-pressed=true]{background:#243a4f}
+.metric-n{display:block;font:700 1.38rem/1 var(--mono);color:var(--tone,#edf4fa)}
+.metric-label{font-size:.84rem;color:#dbe6f0;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.metric-label .state-dot{width:7px;height:7px}
+.status-summary-note{color:#bbc9d9;margin:10px 15px 12px;font-size:.75rem;line-height:1.6}
+.status-summary-note b{color:#ffd0b4}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.75fr);gap:15px;align-items:start}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:13px;margin:0 0 12px}
+.section-title h2{font-size:1.32rem;line-height:1.3;margin:0;letter-spacing:-.015em}
+.section-title p{font-size:.8rem;color:#b5c5d6;margin:4px 0 0}
+.count-caption{color:#d2e2eb;font:650 .78rem/1.4 var(--mono);white-space:nowrap}
+.filterbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) auto;gap:8px;align-items:end;background:#131d2b;border:1px solid #40536a;border-radius:10px;padding:11px 13px;margin:0 0 12px}
+.filter-field{display:flex;flex-direction:column;min-width:0;gap:4px}
+.filter-field label{font-size:.77rem;font-weight:650;color:#c1d1e0}
+.filter-field input,.filter-field select{width:100%;min-width:0;max-width:100%;min-height:42px;border:1px solid #60758c;border-radius:7px;background:#0d1825;color:#edf3fa;padding:8px 10px}
+.filter-field input::placeholder{color:#9aafc3;opacity:1}
+.filter-field select option{background:#102034;color:#e7edf6}
+.roles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.role-card{position:relative;min-width:0;display:flex;flex-direction:column;gap:9px;padding:14px 15px;background:linear-gradient(145deg,#172434,#101a28 82%);border:1px solid #43576e;border-radius:10px;box-shadow:0 10px 23px #05081037;overflow:visible}
+.role-card::before{content:"";position:absolute;pointer-events:none;top:16px;bottom:16px;left:-1px;width:2px;border-radius:2px;background:var(--tone,#9dc4db)}
+.role-card:hover{border-color:#79939e}
+.role-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.role-ident{min-width:0}
+.role-name{font-size:1.03rem;line-height:1.3;margin:0;color:#f0f4f7;font-weight:735;overflow-wrap:anywhere}
+.role-discipline{font-size:.75rem;color:#b8c9d9;margin:2px 0 0}
+.project-tags{display:flex;flex-wrap:wrap;gap:5px}
+.project-tag{color:#c2d7e6;background:#1b2e42;border:1px solid #4e6880;padding:2px 6px;border-radius:5px;font-size:.68rem;font-weight:650}
+.role-task{font-weight:680;font-size:.9rem;line-height:1.5;margin:0;overflow-wrap:anywhere;color:#edf3f8}
+.role-summary{font-size:.81rem;color:#c1cfdd;margin:0;line-height:1.62;overflow-wrap:anywhere}
+.card-checks{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.check-count{display:inline-flex;align-items:center;gap:4px;font-size:.69rem;line-height:1.25;padding:4px 6px;border:1px solid var(--chip-line,#51657b);background:var(--chip-bg,#1b2c3d);color:var(--tone,#c4d3df);border-radius:5px;white-space:nowrap}
+.role-footer{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid #3b5067}
+.role-time{font-size:.71rem;color:#b5c7d9;line-height:1.45}
+.role-detail{min-height:39px;border:1px solid #627e93;background:#1d3346;color:#e8f1f7;border-radius:6px;padding:7px 11px;font-size:.79rem;font-weight:720;white-space:nowrap;transition:background .15s}
+.role-detail:hover{background:#2b455a;border-color:#95cfc2}
+.state-pill{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;border:1px solid var(--chip-line,#52657c);background:var(--chip-bg,#283647);color:var(--tone,#dce5ef);font-weight:710;font-size:.72rem;line-height:1.2;white-space:nowrap}
+.state-dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--tone,#dce5ef)}
+[data-state=running],[data-check=running]{--tone:#8bceef;--chip-bg:#20384a;--chip-line:#61829a}
+[data-state=waiting],[data-check=waiting]{--tone:#f3d193;--chip-bg:#3b3020;--chip-line:#987c48}
+[data-state=completed],[data-check=pass]{--tone:#a2e5c7;--chip-bg:#1c3a32;--chip-line:#5a8b77}
+[data-state=failed],[data-check=fail],[data-check=blocked]{--tone:#ffb2b3;--chip-bg:#3a2630;--chip-line:#a06772}
+[data-state=not_tested],[data-check=not_tested]{--tone:#d4d7e3;--chip-bg:#2e3344;--chip-line:#666f88}
+[data-state=waiting] .state-dot,[data-check=waiting] .state-dot{background:transparent;border:2px solid var(--tone)}
+[data-state=not_tested] .state-dot,[data-check=not_tested] .state-dot{background:transparent;border:1px solid var(--tone);border-radius:2px}
+[data-state=failed] .state-dot,[data-check=fail] .state-dot{border-radius:2px;transform:rotate(45deg)}
+.empty-state{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed #61788f;border-radius:10px;color:#c4d0de;background:#121f2d}
+.empty-state strong{font-size:1.1rem;display:block;color:#f0f4f6;margin-bottom:3px}
+.insight-col{display:grid;gap:14px}
+.attention .panel-head,.updates .panel-head{align-items:start}
+.attention .head-meta{color:#f0ca9d}
+.attention-body,.updates-body{padding:12px 13px}
+.attention-item{display:flex;flex-direction:column;gap:5px;padding:10px 10px;background:#131f2d;border:1px solid #465a70;border-left:2px solid var(--tone,#d2d8e1);border-radius:6px;margin-bottom:8px;min-width:0}
+.attention-item:last-child{margin-bottom:0}
+.attention-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.attention-top .who{font-size:.71rem;color:#becedf}
+.attention-title{margin:0;color:#f0f4f9;font-size:.86rem;font-weight:710;line-height:1.4;overflow-wrap:anywhere}
+.attention-detail{margin:0;color:#b9cad9;font-size:.77rem;line-height:1.55;overflow-wrap:anywhere}
+.link-btn{border:0;background:none;color:#b0dfd3;font-size:.77rem;font-weight:700;padding:5px 0;min-height:32px;align-self:flex-start;text-align:left}
+.link-btn:hover{text-decoration:underline}
+.update-row{display:grid;grid-template-columns:45px minmax(0,1fr);gap:10px;position:relative;padding:9px 0 11px;border-bottom:1px solid #344b61}
+.update-row:last-child{border-bottom:0}
+.update-time{font:600 .74rem/1.4 var(--mono);color:#b9cddd}
+.update-title{font-size:.86rem;color:#eaf2f8;font-weight:700;margin:0 0 2px;overflow-wrap:anywhere}
+.update-info{font-size:.75rem;color:#b7c8d9;line-height:1.55;margin:0 0 4px;overflow-wrap:anywhere}
+.update-row .state-pill{font-size:.66rem;padding:3px 7px}
+.update-foot{font-size:.73rem;color:#b9c8d8;padding:9px 14px;border-top:1px solid #34465a}
+.page-footer{border-top:1px solid #314355;background:#0b1520;color:#b4c5d4;padding:18px 0 26px;font-size:.8rem}
+.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-row p{margin:0;max-width:850px}
+.detail-dialog{width:min(700px,calc(100% - 24px));max-height:calc(100% - 34px);overflow:auto;border:1px solid #7894a6;border-radius:16px;background:#101c29;color:var(--ink);padding:0;box-shadow:0 24px 75px #000b;overscroll-behavior:contain}
+.detail-dialog::backdrop{background:#060c15bf;backdrop-filter:blur(4px)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;padding:19px 21px;background:#1c3041;border-bottom:1px solid #526b7d;position:sticky;top:0;z-index:2}
+.dialog-head h2{font-size:1.35rem;margin:2px 0 4px;line-height:1.35;overflow-wrap:anywhere}
+.dialog-head p{margin:0;color:#bfd0dd;font-size:.81rem;overflow-wrap:anywhere}
+.dialog-close{border:1px solid #7d9aab;color:#e6eff6;background:#253d50;padding:9px 11px;border-radius:8px;min-height:40px;font-size:.92rem;font-weight:650}
+.dialog-content{padding:18px 21px 24px}
+.dialog-content h3{font-size:.93rem;margin:16px 0 6px;color:#eaf1f8}
+.dialog-content h3:first-child{margin-top:0}
+.dialog-content p{margin:4px 0;color:#c5d3e1;line-height:1.65;overflow-wrap:anywhere}
+.dialog-content .detail-task{font-size:1rem;font-weight:720;color:#edf5fb}
+.detail-list{list-style:none;margin:7px 0;padding:0;display:grid;gap:8px}
+.detail-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 11px;background:#152536;border:1px solid #465c74;border-radius:8px;padding:10px;min-width:0}
+.detail-list li strong{color:#e7eff7;font-size:.86rem;align-self:center;overflow-wrap:anywhere}
+.detail-list li p{grid-column:1/-1;font-size:.8rem;margin:0;overflow-wrap:anywhere}
+.evidence-list{margin:6px 0;padding-left:22px;color:#c7d8e5;font-size:.84rem}
+.evidence-list li{overflow-wrap:anywhere}
+.detail-blocker{border-left:3px solid #f0bf82;background:#30271d;color:#ffe0b1;padding:8px 11px;border-radius:0 7px 7px 0;margin:9px 0}
+.detail-blocker p{color:#ffe0b1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:1090px){
+ .wrap{padding:0 20px}
+ .heading-row{grid-template-columns:minmax(0,1fr) minmax(315px,390px);gap:18px}
+ .workspace-grid{grid-template-columns:minmax(0,1.33fr) minmax(265px,.75fr);gap:12px}
+ .roles-grid{gap:9px}
+ .filterbar{grid-template-columns:1fr 1fr;gap:8px}
+ .filterbar .action{min-height:42px}
+ .role-card{padding:12px}
+ .site-nav{gap:17px}
+}
+@media(max-width:820px){
+ .heading-row{grid-template-columns:1fr;gap:12px}
+ .overview-grid{grid-template-columns:1fr;gap:12px}
+ .workspace-grid{grid-template-columns:1fr;gap:18px}
+ .site-nav{gap:14px}
+ .header-tag{display:none}
+ .flow-layout{grid-template-columns:minmax(105px,.32fr) minmax(0,1fr);min-height:214px;padding:14px;gap:20px}
+ .flow-hub-wrap::after{right:-19px}
+ .status-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .metric:first-child{border-radius:7px 0 0 7px}.metric:nth-child(2),.metric:nth-last-child(2){border-radius:0}.metric:last-child{border-radius:0 7px 7px 0}
+ .total-row{margin:12px 15px 10px}
+ .status-summary-note{margin:8px 15px 10px}
+ .insight-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:530px){
+ .wrap{padding:0 13px}
+ .topbar{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px;padding-bottom:5px}
+ .brand-icon{width:36px;height:36px;font-size:17px;border-radius:9px}
+ .brand strong{font-size:.97rem}
+ .brand small{font-size:.62rem}
+ .site-nav{width:100%;display:flex;gap:8px;justify-content:space-between}
+ .site-nav a{font-size:.81rem;min-height:38px;padding:6px 2px}
+ main{padding-top:15px;padding-bottom:23px}
+ .heading-row{margin-bottom:11px;gap:11px}
+ h1{font-size:1.95rem;line-height:1.2;margin:5px 0 6px}
+ .eyebrow{font-size:.65rem;letter-spacing:.045em}
+ .intro-copy{font-size:.83rem;line-height:1.55}
+ .snapshot{padding:11px 12px}
+ .snapshot-time{font-size:1rem}
+ .snapshot-meta{font-size:.72rem}
+ .snapshot-actions{gap:8px;margin-top:8px}
+ .action{min-height:44px;font-size:.81rem;padding:8px 10px}
+ .status-message{font-size:.76rem;margin:8px 0 11px;padding:8px 10px}
+ .status-note{font-size:.71rem}
+ .overview-grid{margin-bottom:17px;gap:11px}
+ .panel-head{padding:10px 12px}
+ .panel-head h2{font-size:.97rem}
+ .panel-head .head-meta{font-size:.61rem}
+ .panel-subtitle{font-size:.72rem}
+ .flow-layout{grid-template-columns:73px minmax(0,1fr);gap:12px;padding:12px 10px;min-height:200px}
+ .flow-hub-wrap::before{width:73px;box-shadow:0 0 0 6px #649b9210,0 0 0 12px #649b9208}
+ .flow-hub-wrap::after{left:calc(50% + 33px);right:-11px}
+ .flow-hub{width:74px;min-height:74px;padding:5px}
+ .flow-hub .hub-kicker{font-size:.52rem}
+ .flow-hub strong{font-size:.75rem;margin:2px 0}
+ .flow-hub span:last-child{font-size:.58rem}
+ .flow-branches{padding-left:12px;gap:7px}
+ .flow-project{grid-template-columns:7px minmax(0,1fr) auto;gap:6px;padding:7px 8px;min-height:56px}
+ .flow-project::before{left:-13px;width:11px}
+ .flow-project .flow-line{width:7px;height:7px}
+ .flow-name{font-size:.82rem}
+ .flow-phase{font-size:.66rem;line-height:1.35}
+ .flow-count{font-size:.62rem}
+ .flow-count b{font-size:.9rem}
+ .map-foot{padding:7px 10px;font-size:.68rem;gap:3px}
+ .total-row{gap:10px;margin:10px 12px 10px}
+ .total-number{font-size:2.0rem}
+ .total-info strong{font-size:.84rem}
+ .total-info small{font-size:.68rem}
+ .status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 12px}
+ .metric{min-height:46px;padding:8px 10px}
+ .metric-n{font-size:1.22rem}
+ .metric-label{font-size:.79rem}
+ .metric:first-child{border-radius:7px 0 0 0}.metric:nth-child(2){border-radius:0 7px 0 0}.metric:nth-last-child(2){border-radius:0 0 0 7px}.metric:last-child{border-radius:0 0 7px 0}
+ .status-summary-note{font-size:.73rem;margin:9px 12px 10px}
+ .section-title{align-items:start;gap:7px}
+ .section-title h2{font-size:1.19rem}
+ .section-title p{font-size:.75rem}
+ .count-caption{font-size:.73rem}
+ .filterbar{grid-template-columns:1fr 1fr;gap:8px;padding:9px}
+ .filter-field input,.filter-field select{font-size:16px;min-height:44px;padding:7px 8px}
+ .filterbar .action{min-height:44px}
+ .filter-field label{font-size:.73rem}
+ .roles-grid{grid-template-columns:1fr;gap:10px}
+ .role-card{padding:12px;gap:8px}
+ .role-name{font-size:1rem}
+ .role-card-head{gap:7px}
+ .role-detail{min-height:44px}
+ .insight-col{grid-template-columns:1fr}
+ .attention-body,.updates-body{padding:10px 11px}
+ .dialog-head{padding:13px 14px}
+ .dialog-head h2{font-size:1.16rem}
+ .dialog-close{min-height:44px;padding:8px 11px}
+ .dialog-content{padding:14px}
+ .detail-dialog{width:calc(100% - 14px);max-height:calc(100% - 22px);border-radius:12px}
+ .page-footer{font-size:.73rem}
+}
+@media(max-width:350px){
+ .wrap{padding:0 10px}
+ .flow-layout{grid-template-columns:63px minmax(0,1fr);gap:11px;padding:10px 8px}
+ .flow-hub{width:64px;min-height:64px}
+ .flow-hub-wrap::before{width:64px}
+ .flow-hub-wrap::after{left:calc(50% + 29px);right:-10px}
+ .flow-hub .hub-kicker{font-size:.47rem}
+ .flow-hub strong{font-size:.70rem}
+ .flow-hub span:last-child{font-size:.54rem}
+ .flow-name{font-size:.77rem}
+ .flow-phase{font-size:.63rem}
+ .flow-project{padding:7px 6px;gap:4px}
+ .flow-count{font-size:.6rem}
+ .filterbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* Compact executive brief: show role tasks in the first desktop viewport. */
+@media(min-width:821px){
+ .wrap.topbar{height:64px}
+ .heading-row{margin-top:15px;margin-bottom:10px;gap:22px}
+ .snapshot{padding:10px 13px}
+ .snapshot-row>div{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 10px}
+ .snapshot-label{grid-column:1/-1;font-size:.72rem;line-height:1.3;margin-bottom:1px}
+ .snapshot-time{font-size:1.12rem;line-height:1.42;margin:0}
+ .snapshot-date{font-size:.67rem;margin:0;white-space:nowrap}
+ .snapshot-meta{margin-top:4px;font-size:.72rem}
+ .snapshot-actions{margin-top:7px;gap:7px}
+ .snapshot-actions .action{min-height:36px;padding:6px 11px}
+ .snapshot .status-note{font-size:.69rem;margin-top:4px;line-height:1.38}
+ .status-message{margin:7px 0 12px;padding:6px 11px;font-size:.76rem;line-height:1.5}
+ .overview-grid{margin-bottom:16px}
+ .panel-head{padding:10px 14px}
+ .flow-layout{min-height:192px;padding:12px 16px}
+ .flow-branches{gap:7px}
+ .flow-project{min-height:52px;padding:7px 11px}
+ .map-foot{padding:6px 14px;font-size:.71rem}
+ .total-row{margin:11px 15px 8px}
+ .total-number{font-size:2.25rem}
+ .metric{min-height:47px;padding:8px 10px}
+ .status-summary-note{margin:8px 15px 9px;font-size:.73rem;line-height:1.48}
+ .section-title{margin:0 0 8px}
+ .filterbar{padding:8px 10px;margin-bottom:10px}
+}
+@media(max-width:530px){
+ .heading-row{margin-top:9px}
+ .snapshot-row>div{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 8px}
+ .snapshot-label{grid-column:1/-1;font-size:.72rem;line-height:1.4}
+ .snapshot-time{line-height:1.45}
+ .snapshot-date{font-size:.69rem;white-space:nowrap}
+ .snapshot{padding:10px}
+ .snapshot .status-note{line-height:1.38;font-size:.69rem}
+ .flow-count{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.flow-hub:hover,.flow-project:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="site-header" id="overview"><div class="wrap topbar">
+ <a class="brand" href="#overview" aria-label="向人科技团队指挥中心">
+  <span class="brand-icon" aria-hidden="true">向</span>
+  <span><strong>向人科技</strong><small>HUMANWARD · OPERATIONS</small></span>
+ </a>
+ <nav class="site-nav" aria-label="指挥中心导航"><a href="#overview">总览</a><a href="#roles">角色运行</a><a href="#attention">未测与阻塞</a><a href="#updates">最近记录</a></nav>
+ <span class="header-tag">快照视图 · 非实时</span>
+</div></header>
+<main class="wrap">
+ <section class="heading-row" aria-labelledby="pageTitle">
+  <div>
+   <div class="eyebrow">MISSION CONTROL / TEAM STATUS</div>
+   <h1 id="pageTitle">团队指挥中心</h1>
+   <p class="intro-copy">让每项工作可见、可核验、可追踪。用真实检查结果说明进度；等待不等于偷懒，未测也不等于已通过。</p>
+  </div>
+  <aside class="snapshot" aria-label="状态快照与更新">
+   <div class="snapshot-row">
+    <div><div class="snapshot-label">源快照最后更新时间</div><time class="snapshot-time" id="snapshotTime">—</time><span class="snapshot-date" id="snapshotDate">UTC+08</span></div>
+    <span class="freshness unknown" id="freshness">读取中</span>
+   </div>
+   <div class="snapshot-meta"><span>来源：<strong id="sourceName">内置快照</strong></span><span>最后尝试读取：<strong id="lastRead">尚未读取</strong></span></div>
+   <div class="snapshot-actions">
+    <button type="button" class="action primary" id="refreshBtn"><span class="glyph" aria-hidden="true">↻</span> 手动刷新</button>
+    <button type="button" class="action" id="importBtn"><span class="glyph" aria-hidden="true">↑</span> 导入 JSON</button>
+    <input type="file" class="file-input" id="importFile" accept=".json,application/json" aria-label="选择本地状态JSON文件" tabindex="-1">
+   </div>
+   <p class="status-note" id="syncNote">每60秒尝试读取同源状态文件；只更新已写入的记录，不连续追踪团队活动。</p>
+  </aside>
+ </section>
+ <div id="statusMessage" class="status-message" role="status" aria-live="polite">正在加载内置状态快照。</div>
+ <section class="overview-grid" aria-label="项目任务流及角色状态">
+  <div class="panel mission-map">
+   <div class="panel-head"><div><h2>项目任务流</h2><p class="panel-subtitle">协调中枢连接各独立项目；选择项目筛选真实角色</p></div><span class="head-meta">PROJECT FLOW</span></div>
+   <div class="flow-layout">
+    <div class="flow-hub-wrap"><button type="button" class="flow-hub" id="coordinatorBtn" aria-haspopup="dialog"><span class="hub-kicker">COORDINATE</span><strong>协调中枢</strong><span>调度 · 核验</span></button></div>
+    <div class="flow-branches" id="projectFlow" aria-label="按项目筛选"></div>
+   </div>
+   <div class="map-foot"><span id="snapshotNote">同批观察，不是连续监控。</span><strong>跨项目职责可重复计入 · 点击项目 →</strong></div>
+  </div>
+  <div class="panel status-board">
+   <div class="panel-head"><div><h2>本批执行职责状态</h2><p class="panel-subtitle">实际执行子代理；协调职责另计</p></div><span class="head-meta">STATE COUNTS</span></div>
+   <div class="total-row"><strong class="total-number" id="roleTotal">—</strong><div class="total-info"><strong>已记录执行职责</strong><small>快照记录，不是实时在线数量</small></div></div>
+   <div id="statusMetrics" class="status-grid" aria-label="按角色状态筛选"></div>
+   <p class="status-summary-note" id="summaryNote">未测与失败的记录独立保留。</p>
+  </div>
+ </section>
+ <div class="workspace-grid">
+  <section id="roles" aria-labelledby="roleHeading">
+   <div class="section-title"><div><h2 id="roleHeading">角色工作台</h2><p>当前任务、实际证据、下一步与最后记录。</p></div><span class="count-caption" id="resultCount" aria-live="polite">—</span></div>
+   <div class="filterbar" aria-label="角色筛选">
+    <div class="filter-field"><label for="projectFilter">项目</label><select id="projectFilter"><option value="all">全部项目</option></select></div>
+    <div class="filter-field"><label for="stateFilter">状态</label><select id="stateFilter"><option value="all">全部状态</option><option value="running">运行</option><option value="waiting">等待</option><option value="completed">完成</option><option value="failed">失败角色</option><option value="not_tested">角色未测</option><option value="has-not-tested">有未测检查</option><option value="has-failure">有失败记录</option></select></div>
+    <div class="filter-field"><label for="scopeFilter">职责类型</label><select id="scopeFilter"><option value="all">全部职责（含协调）</option><option value="execution">执行职责</option><option value="coordination">协调职责</option></select></div>
+    <div class="filter-field"><label for="searchFilter">搜索</label><input type="search" id="searchFilter" placeholder="角色、任务、证据"></div>
+    <button type="button" class="action" id="resetFilters">重置筛选</button>
+   </div>
+   <div class="roles-grid" id="roleCards"></div>
+  </section>
+  <aside class="insight-col">
+   <section class="panel attention" id="attention" aria-labelledby="attentionHeading">
+    <div class="panel-head"><div><h2 id="attentionHeading">未测、失败与阻塞</h2><p class="panel-subtitle">不隐藏风险；按项目呈现</p></div><span class="head-meta" id="attentionCount">—</span></div>
+    <div class="attention-body" id="attentionItems"></div>
+   </section>
+   <section class="panel updates" id="updates" aria-labelledby="updatesHeading">
+    <div class="panel-head"><div><h2 id="updatesHeading">最近记录</h2><p class="panel-subtitle">时间是记录截至时间，不是实时轨迹</p></div><span class="head-meta">LOG</span></div>
+    <div class="updates-body" id="updateItems"></div>
+    <div class="update-foot">同一快照的多条记录没有确切先后；不虚构任务耗时。</div>
+   </section>
+  </aside>
+ </div>
+</main>
+<footer class="page-footer"><div class="wrap footer-row"><p>向人科技 · 诚信、负责、有远大抱负。这里只有可展示的工作快照与验收证据；不包含内部代理标识、私人原始消息或凭据。无连续监控能力。</p><span>STATUS SCHEMA <b id="schemaLabel">v1</b> · UTC+08</span></div></footer>
+<dialog class="detail-dialog" id="roleDialog" aria-labelledby="detailTitle">
+ <div class="dialog-head"><div><div id="detailState"></div><h2 id="detailTitle">角色详情</h2><p id="detailMeta"></p></div><button type="button" class="dialog-close" id="closeDetail">关闭 ×</button></div>
+ <div class="dialog-content" id="detailContent"></div>
+</dialog>
+<noscript><p class="wrap">此页面需要 JavaScript 来读取、验证和显示团队快照。未运行脚本时不呈现任何推测状态。</p></noscript>
+<script type="application/json" id="embeddedSnapshot">{"schemaVersion":1,"snapshotAt":"2026-12-30T18:33:51+08:00","staleAfterMinutes":60,"snapshotNote":"18:33:51核实批次：实际记录6个执行子代理与1个协调职责。各角色为同批观察，并非连续在线状态。","projects":[{"key":"garden","name":"园林项目","shortName":"园林项目","state":"running","phase":"近景细节精修 · 二审进行中","summary":"独立模型近景精修，保留已验收原包和既有正式场景边界。","next":"完成独立候选的真实视觉对照与技术二审；随后验证本机正式场景合并。","observedAt":"2026-12-30T18:33:51+08:00","checks":[{"label":"原主交付包验收","state":"pass","detail":"已核实原主包约288 MB，140项WebGL检查通过；不是本轮精修合并。"},{"label":"本轮精修二审","state":"running","detail":"建筑、生态、桥岸正在各自精修与最终视觉验证。"},{"label":"正式场景合并与实机","state":"not_tested","detail":"实际正式场景工程尚未接入，合并及实机未验证。"}]},{"key":"finance","name":"研究平台","shortName":"研究平台","state":"waiting","phase":"技术检查已过 · 待审核","summary":"独立研究模块技术检查已通过；保留既有主站和主分支，不捏造数据。","next":"等待审核确认后再决定是否调整；未确认前不发布。","observedAt":"2026-12-30T18:33:51+08:00","checks":[{"label":"技术与独立检查","state":"pass","detail":"213项技术检查及12项独立检查已通过。"},{"label":"审核确认","state":"waiting","detail":"等待审核确认。"},{"label":"正式发布","state":"waiting","detail":"尚未确认发布；既有主分支不变。"}]},{"key":"command","name":"指挥中心","shortName":"指挥中心","state":"running","phase":"独立页面开发 · 规范与QA","summary":"汇总真实角色任务、验收、失败与未测事项；不假装连续监控。","next":"完成独立页面的实际浏览器验收并核实发布边界。","observedAt":"2026-12-30T18:33:51+08:00","checks":[{"label":"状态数据规范与校验边界","state":"pass","detail":"53项校验器边界检查已通过。"},{"label":"独立页面开发","state":"running","detail":"正在实施真实状态页面与浏览器测试。"},{"label":"最终网页浏览器复验","state":"not_tested","detail":"截至本批记录，最终页面尚待独立浏览器复验。"}]}],"roles":[{"key":"architecture","name":"建筑精雕组","discipline":"造型 · 木构 · 材质","projects":["garden"],"primaryProject":"garden","state":"running","task":"建筑近景高档精雕与对照渲染","summary":"高档模型148,500三角面，实际通行路径与三档WebGL均通过；固定镜头Cycles前后对照尚未齐。","evidence":["高档精雕模型148,500三角面","实际通行路径、WebGL三档检查通过"],"next":"完成固定镜头Cycles前后对照，再交独立美术质检。","blocker":"","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"精雕几何与实际通行路径","state":"pass","detail":"高档148,500三角面，通行路径检查通过。"},{"label":"WebGL三档","state":"pass","detail":"高、中、低档检查均通过。"},{"label":"固定镜头Cycles前后对照","state":"running","detail":"精确前后对照尚未齐。"}]},{"key":"ecology","name":"季节生态组","discipline":"岩石 · 植被 · 材质","projects":["garden"],"primaryProject":"garden","state":"running","task":"局部岩石孔洞与植被近景精修","summary":"首次回导颜色异常已发现并修复；修改后的真实GLB回导及31,542条路线探针已通过，继续局部石孔视觉精修。","evidence":["颜色异常的数据修复后，实际GLB回导通过","31,542条路线探针通过"],"next":"完成局部石孔视觉精修和真实对照图。","blocker":"","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"首次GLB回导颜色","state":"fail","detail":"历史首次颜色回导异常，已修复并完成后续复验；此失败记录保留。"},{"label":"修复后GLB真实回导","state":"pass","detail":"颜色修复后实际回导已通过。"},{"label":"路线探针","state":"pass","detail":"31,542条路线探针已通过。"},{"label":"局部石孔视觉精修","state":"running","detail":"仍在进行，尚未完成最终视觉二审。"}]},{"key":"bridge","name":"桥岸技术QA组","discipline":"石作 · 水岸 · 验收","projects":["garden"],"primaryProject":"garden","state":"running","task":"桥岸高档精雕与电影试镜验证","summary":"低档及原水面、路径保持；实际回导与最终技术19/19 WebGL检查通过，三组Cycles对照和电影试镜待完成。","evidence":["原低档、水面与路径保持","实际回导通过，最终19/19 WebGL技术检查通过"],"next":"完成三组Cycles对照及电影试镜，交协调者二审。","blocker":"","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"原水面/低档/路径边界","state":"pass","detail":"原水面、路径与低档保持不变。"},{"label":"精雕高档真实回导","state":"pass","detail":"实际GLB回导通过。"},{"label":"WebGL最终技术验收","state":"pass","detail":"19/19最终WebGL检查通过。"},{"label":"Cycles三组对照及电影试镜","state":"running","detail":"真实对照与电影试镜尚待完成。"}]},{"key":"culture","name":"诗词文化组","discipline":"内容 · 出处 · 文化适配","projects":["garden"],"primaryProject":"garden","state":"completed","task":"三处文化内容适配","summary":"9首古诗及22条出处的适配已完成；实际既有诗库去重仍未测试，实际正式场景尚未合并。","evidence":["9首诗和22条出处已整理","文化适配内容已通过检查"],"next":"本机正式工程对照实际诗库及挂点，验收后再合并。","blocker":"实际既有诗库尚未核对。","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"诗词与出处适配","state":"pass","detail":"9首诗、22条出处已完成。"},{"label":"实际既有诗库去重","state":"not_tested","detail":"真实诗库尚未核对。"},{"label":"正式场景挂点合并","state":"not_tested","detail":"实际正式场景尚未合并。"}]},{"key":"integration","name":"整合与验证组","discipline":"版本 · 规范 · 独立QA","projects":["garden","command"],"primaryProject":"command","state":"running","task":"指挥中心状态规范与独立浏览器QA","summary":"原园林主交付包已验收，当前转入指挥中心数据校验与独立QA；53项校验器边界测试通过，最终网页浏览器复验待完成。","evidence":["原主交付包约288 MB，140项WebGL检查通过","指挥中心53项校验器边界检查通过"],"next":"独立验证最终页面的异常、筛选、刷新与手机操作；园林精修待二审。","blocker":"","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"原园林交付包及WebGL","state":"pass","detail":"原主包和140项WebGL检查已通过。"},{"label":"指挥中心数据校验器边界","state":"pass","detail":"53项边界检查通过。"},{"label":"最终网页浏览器复验","state":"running","detail":"待最终精确页面提交后复验。"},{"label":"正式园林场景合并","state":"not_tested","detail":"实际正式场景尚未合并。"}]},{"key":"visual","name":"美术质检与界面组","discipline":"视觉协调 · 前端设计","projects":["garden","command"],"primaryProject":"command","state":"running","task":"指挥中心视觉与前端开发","summary":"园林统一美术验收方向已形成；精修候选待齐期间实施指挥中心页面，目前在工作。","evidence":["已整理园林真实预览的精修与验收方向","保留原已验收资产，不重复改造"],"next":"完成指挥中心页面；之后核验三个精确模型候选。","blocker":"园林精修候选尚未齐备，不妨碍当前页面开发。","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"园林统一美术验收方向","state":"pass","detail":"具体精修意见及材质接入要求已整理。"},{"label":"指挥中心开发","state":"running","detail":"当前在实施独立页面。"},{"label":"园林精修独立视觉验收","state":"waiting","detail":"等待三个精确候选。"}]},{"key":"coordination","name":"项目协调与核验","discipline":"调度 · 证据 · 审核","projects":["garden","finance","command"],"primaryProject":"command","state":"running","task":"跨项目调度与真实交付核验","summary":"协调实际六个执行子代理，另计协调职责；如实记录已完成、等待、失败、未测，维护既有工程边界。","evidence":["已核实六个执行子代理的当前批次状态","确认原有工程与发布边界"],"next":"核验指挥中心及后续模型精修交付。","blocker":"","observedAt":"2026-12-30T18:33:51+08:00","lastUpdateAt":null,"checks":[{"label":"跨项目团队调度","state":"running","detail":"实际协调各组状态和依赖。"},{"label":"独立候选验收核验","state":"running","detail":"待最终页面和模型候选复验。"}]}],"events":[{"key":"e-architecture","project":"garden","role":"architecture","state":"running","title":"建筑精雕路径与三档检查通过","detail":"高档148,500三角面；固定Cycles前后对照未齐。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-ecology","project":"garden","role":"ecology","state":"failed","title":"首次颜色回导失败记录","detail":"已修复并通过实际回导与31,542条路线探针；历史失败仍保留。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-bridge","project":"garden","role":"bridge","state":"running","title":"桥岸19/19 WebGL技术检查通过","detail":"原水面、路径保留；三组Cycles及电影试镜待完成。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-culture","project":"garden","role":"culture","state":"completed","title":"文化适配内容验收通过","detail":"9首诗、22条出处；实际既有诗库及正式场景合并未测。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-integration","project":"command","role":"integration","state":"running","title":"53项数据校验器边界检查通过","detail":"整合与验证组当前正在指挥中心独立QA。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-finance","project":"finance","role":"coordination","state":"waiting","title":"研究平台待审核","detail":"项目技术213项及独立12项检查已通过，未触碰既有主分支。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-command","project":"command","role":"visual","state":"running","title":"指挥中心独立页面开发","detail":"美术质检等待模型候选期间实施页面。","observedAt":"2026-12-30T18:33:51+08:00"},{"key":"e-coordination","project":"command","role":"coordination","state":"running","title":"协调者核实当前角色批次","detail":"6个实际执行子代理，其中5个运行，1个完成；协调职责另计。","observedAt":"2026-12-30T18:33:51+08:00"}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ROLE_STATES={running:'运行',waiting:'等待',completed:'完成',failed:'失败',not_tested:'未测'};
+const CHECK_STATES={pass:'已通过',running:'进行中',waiting:'等待',fail:'失败记录',not_tested:'未测',blocked:'阻塞'};
+const ROLE_STATES_SET=new Set(Object.keys(ROLE_STATES));
+const CHECK_STATES_SET=new Set(Object.keys(CHECK_STATES));
+const MAX_BYTES=200*1024;
+const REFRESH_MS=60000;
+const PUBLIC_STATUS_URL=null;
+const PROJECT_KEYS=['key','name','shortName','state','phase','summary','next','observedAt','checks'];
+const ROLE_KEYS=['key','name','discipline','projects','primaryProject','state','task','summary','evidence','next','blocker','observedAt','lastUpdateAt','checks'];
+const EVENT_KEYS=['key','project','role','state','title','detail','observedAt'];
+const CHECK_KEYS=['label','state','detail'];
+const ROOT_KEYS=['schemaVersion','snapshotAt','staleAfterMinutes','snapshotNote','projects','roles','events'];
+const PRIVATE_RE=/(?:https?:\/\/|file:\/\/|sandbox:|(?:^|\s)[a-zA-Z]:[\\/]|\/(?:workspace|home|tmp|Users|root|mnt)\/|\b(?:ccarenv_|libfile_|CalpicoFile_|Sentinel_|thread_|user-|sk-[a-zA-Z0-9]|ghp_|gho_|Bearer\s)|<\/?(?:script|iframe|img|svg|object|embed|style|html|body|a|div|input|form|meta)\b|(?:api[_-]?key|access[_-]?token|password)\s*[:=])/i;
+function assert(ok,issue){if(!ok)throw new Error(issue);}
+function strictObject(value,keys,label) {
+ assert(value!==null&&typeof value==='object'&&!Array.isArray(value),label+'格式无效');
+ const got=Object.keys(value);
+ assert(keys.every(k=>Object.hasOwn(value,k))&&got.every(k=>keys.includes(k)),label+'字段不匹配');
+}
+function safeText(v,label,max=500,allowEmpty=false) {
+ assert(typeof v==='string',label+'必须为文本');
+ assert(v.length<=max&&((allowEmpty&&v==='')||v.trim().length>0),label+'文本长度无效');
+ assert(!PRIVATE_RE.test(v)&&!/[A-Za-z0-9.%+_-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(v)&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v),label+'含禁止展示的内容');
+}
+function safeKey(v,label){assert(typeof v==='string'&&/^[a-z][a-z0-9-]{0,39}$/.test(v),label+'标识无效');}
+function isoTime(v,label,maxTime=Date.now()+300000){
+ assert(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(v),label+'时间格式无效');
+ const t=Date.parse(v);assert(Number.isFinite(t)&&t<=maxTime,label+'时间不合法或超出快照时间');
+ const d=v.slice(0,10);const normalized=new Date(d+'T00:00:00Z');
+ assert(Number.isFinite(normalized.valueOf())&&normalized.toISOString().slice(0,10)===d,label+'日期无效');
+ assert(Number(v.slice(11,13))<24&&Number(v.slice(14,16))<60&&Number(v.slice(17,19))<60,label+'时间无效');
+ return t;
+}
+function list(v,label,max,min=0){assert(Array.isArray(v)&&v.length>=min&&v.length<=max,label+'数组长度无效');}
+function unique(items,label){assert(new Set(items).size===items.length,label+'存在重复记录');}
+function validateChecks(a,label){
+ list(a,label,24,1);const names=[];
+ for(const x of a){strictObject(x,CHECK_KEYS,label);safeText(x.label,label+'名称',90);safeText(x.detail,label+'说明',500);assert(CHECK_STATES_SET.has(x.state),label+'状态无效');names.push(x.label);}
+ unique(names,label);
+}
+function validateSnapshot(doc){
+ strictObject(doc,ROOT_KEYS,'快照');assert(doc.schemaVersion===1,'不支持此状态版本');
+ const snapshotTime=isoTime(doc.snapshotAt,'快照');
+ assert(Number.isInteger(doc.staleAfterMinutes)&&doc.staleAfterMinutes>=15&&doc.staleAfterMinutes<=1440,'过期阈值无效');
+ safeText(doc.snapshotNote,'快照说明',240);
+ list(doc.projects,'项目',16,1);list(doc.roles,'角色',80,1);list(doc.events,'记录',100);
+ const projectIds=[],roleIds=[],eventIds=[];
+ for(const x of doc.projects){
+  strictObject(x,PROJECT_KEYS,'项目');safeKey(x.key,'项目');projectIds.push(x.key);
+  safeText(x.name,'项目名称',70);safeText(x.shortName,'项目简称',70);safeText(x.phase,'项目阶段',120);safeText(x.summary,'项目说明');safeText(x.next,'项目下一步');
+  assert(ROLE_STATES_SET.has(x.state),'项目状态无效');isoTime(x.observedAt,'项目记录',snapshotTime);validateChecks(x.checks,'项目检查');
+ }
+ unique(projectIds,'项目');
+ for(const x of doc.roles){
+  strictObject(x,ROLE_KEYS,'角色');safeKey(x.key,'角色');roleIds.push(x.key);safeText(x.name,'角色名称',70);safeText(x.discipline,'职责',100);
+  list(x.projects,'角色项目',16,1);unique(x.projects,'角色项目');
+  assert(x.projects.every(k=>projectIds.includes(k))&&x.projects.includes(x.primaryProject),'角色项目引用无效');
+  assert(ROLE_STATES_SET.has(x.state),'角色状态无效');safeText(x.task,'任务',180);safeText(x.summary,'角色说明');
+  list(x.evidence,'证据',20,0);x.evidence.forEach(v=>safeText(v,'证据',400));
+  safeText(x.next,'角色下一步',500);safeText(x.blocker,'阻塞说明',500,true);
+  const observed=isoTime(x.observedAt,'角色记录',snapshotTime);if(x.lastUpdateAt!==null)isoTime(x.lastUpdateAt,'角色更新',observed);
+  if(['completed','failed'].includes(x.state))assert(x.evidence.length>0,'已完成或失败角色必须有证据');
+  validateChecks(x.checks,'角色检查');
+ }
+ unique(roleIds,'角色');
+ for(const x of doc.events){
+  strictObject(x,EVENT_KEYS,'最近记录');safeKey(x.key,'记录');eventIds.push(x.key);
+  assert(projectIds.includes(x.project)&&roleIds.includes(x.role),'记录引用无效');
+  assert(doc.roles.find(r=>r.key===x.role).projects.includes(x.project),'记录角色与项目不匹配');
+  assert(ROLE_STATES_SET.has(x.state),'记录状态无效');safeText(x.title,'记录标题',120);safeText(x.detail,'记录说明',500);isoTime(x.observedAt,'记录时间',snapshotTime);
+ }
+ unique(eventIds,'记录');
+ return doc;
+}
+function el(tag,cls,text){
+ const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=String(text);return n;
+}
+function add(parent,...children){parent.append(...children);return parent;}
+function statePill(state,check=false){
+ const n=el('span','state-pill');n.dataset[check?'check':'state']=state;
+ const dot=el('span','state-dot');dot.setAttribute('aria-hidden','true');add(n,dot,el('span','',check?CHECK_STATES[state]:ROLE_STATES[state]));return n;
+}
+function fmtTime(iso){
+ return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso));
+}
+function fmtStamp(iso){return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(iso));}
+function fmtDate(iso){
+ const parts=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(iso));
+ return ['year','month','day'].map(k=>parts.find(x=>x.type===k)?.value).join('.')+'  ·  UTC+08';
+}
+function projectOf(k){return current.projects.find(x=>x.key===k);}
+function roleOf(k){return current.roles.find(x=>x.key===k);}
+function opt(value,label){const x=el('option','',label);x.value=value;return x;}
+function updateMessage(text,type=''){
+ const n=$('statusMessage');n.className='status-message'+(type?' '+type:'');n.textContent=text;
+ n.setAttribute('role',type==='error'?'alert':'status');
+}
+function executingRoles(){return current.roles.filter(x=>x.key!=='coordination');}
+function roleCount(state){return executingRoles().filter(x=>x.state===state).length;}
+function allRoleChecks(){return current.roles.flatMap(x=>x.checks);}
+function allCheckRecords(){
+ const rows=[];
+ for(const r of current.roles)for(const c of r.checks)rows.push({...c,owner:r,ownerType:'role',projectSet:r.projects});
+ for(const p of current.projects)for(const c of p.checks)rows.push({...c,owner:p,ownerType:'project',projectSet:[p.key]});
+ return rows;
+}
+let current,source='内置快照',lastReadAt=null,fetchFailed=false,refreshRunning=false,previousFocus=null,refreshStartedAt=0,importEpoch=0;
+try{
+ const t=$('embeddedSnapshot').textContent;assert(new TextEncoder().encode(t).length<=MAX_BYTES,'内置快照过大');current=validateSnapshot(JSON.parse(t));
+}catch(e){
+ updateMessage('内置快照无效。未显示任何推测状态，请重新提供正确状态文件。','error');
+ $('refreshBtn').disabled=true;$('importBtn').disabled=true;throw e;
+}
+function updateFreshness(){
+ const age=Math.max(0,Math.floor((Date.now()-Date.parse(current.snapshotAt))/60000));
+ const label=$('freshness');label.className='freshness'+(fetchFailed?' unknown':age>=current.staleAfterMinutes?' stale':'');
+ label.textContent=fetchFailed?'读取失败 · 保留末次':age>=current.staleAfterMinutes?'快照过期':'快照已读取';
+ label.title='源快照距现在约 '+age+' 分钟；超过 '+current.staleAfterMinutes+' 分钟标记过期。';
+ $('snapshotTime').textContent=fmtStamp(current.snapshotAt);
+ $('snapshotTime').dateTime=current.snapshotAt;
+ $('snapshotDate').textContent=fmtDate(current.snapshotAt);
+ $('sourceName').textContent=source;
+ $('lastRead').textContent=lastReadAt?fmtTime(lastReadAt)+'（本地读取）':'仅内置数据';
+ if(age>=current.staleAfterMinutes){
+  label.classList.add('stale');
+  if(fetchFailed)label.textContent='读取失败 · 已过期';
+ }
+}
+function filters(){return {project:$('projectFilter').value,state:$('stateFilter').value,scope:$('scopeFilter').value,q:$('searchFilter').value.trim().toLocaleLowerCase('zh-CN')};}
+function setFilter(project,state,scroll=false,scope=null){
+ if(project!==null)$('projectFilter').value=project;
+ if(state!==null)$('stateFilter').value=state;
+ if(scope!==null)$('scopeFilter').value=scope;
+ renderViews();
+ if(scroll)$('roles').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function renderProjectFlow(){
+ const out=$('projectFlow');out.replaceChildren();const active=$('projectFilter').value;
+ for(const p of current.projects){
+  const b=el('button','flow-project');b.type='button';b.dataset.project=p.key;b.dataset.state=p.state;
+  b.setAttribute('aria-pressed',String(active===p.key));b.setAttribute('aria-label',p.shortName+'，'+ROLE_STATES[p.state]+'，筛选项目职责');
+  const light=el('span','flow-line');light.setAttribute('aria-hidden','true');
+  const txt=el('span','flow-text');add(txt,el('span','flow-name',p.shortName),el('span','flow-phase',ROLE_STATES[p.state]+' · '+p.phase));
+  const count=el('span','flow-count');add(count,el('b','',current.roles.filter(r=>r.projects.includes(p.key)).length),el('span','','职责'));
+  add(b,light,txt,count);b.addEventListener('click',()=>setFilter(p.key,'all',true,'all'));out.append(b);
+ }
+}
+function renderMetrics(){
+ $('roleTotal').textContent=String(executingRoles().length).padStart(2,'0');
+ const out=$('statusMetrics');out.replaceChildren();const active=$('stateFilter').value;
+ for(const [key,label] of Object.entries(ROLE_STATES).filter(([k])=>k!=='not_tested')){
+  const b=el('button','metric');b.type='button';b.dataset.state=key;b.dataset.metric=key;b.setAttribute('aria-pressed',String(active===key&&$('scopeFilter').value==='execution'));b.setAttribute('aria-label',label+'执行职责 '+roleCount(key)+'，筛选不含协调');
+  const l=el('span','metric-label');const dot=el('span','state-dot');dot.setAttribute('aria-hidden','true');add(l,dot,el('span','',label));add(b,l,el('b','metric-n',roleCount(key)));
+  b.addEventListener('click',()=>setFilter('all',key,true,'execution'));out.append(b);
+ }
+ const checkRows=allCheckRecords(),fails=checkRows.filter(c=>c.state==='fail').length,untested=checkRows.filter(c=>c.state==='not_tested').length,roleUntested=roleCount('not_tested'),coord=roleOf('coordination');
+ const coordText=coord?'协调职责另计 1（'+ROLE_STATES[coord.state]+'） · ':'此快照未记录协调职责 · ';
+ $('summaryNote').replaceChildren(el('span','',coordText+roleUntested+' 个执行职责标记未测 · '+untested+' 条未测检查 · '),el('b','',fails+' 条失败检查'),el('span','','（含历史失败记录）。角色与项目统计可能对应同一事项。'));
+}
+function renderFilters(){
+ const p=$('projectFilter'),old=p.value;p.replaceChildren(opt('all','全部项目'));
+ current.projects.forEach(x=>p.append(opt(x.key,x.shortName)));
+ p.value=old==='all'||current.projects.some(x=>x.key===old)?old:'all';
+}
+function includeRole(r,f){
+ if(f.scope==='execution'&&r.key==='coordination')return false;if(f.scope==='coordination'&&r.key!=='coordination')return false;
+ if(f.project!=='all'&&!r.projects.includes(f.project))return false;
+ if(f.state==='has-not-tested'&&!r.checks.some(c=>c.state==='not_tested'))return false;
+ if(f.state==='has-failure'&&!r.checks.some(c=>c.state==='fail'))return false;
+ if(f.state!=='all'&&!f.state.startsWith('has-')&&r.state!==f.state)return false;
+ if(f.q){
+  const blob=[r.name,r.discipline,r.task,r.summary,r.next,r.blocker,...r.evidence,...r.projects.map(k=>projectOf(k)?.name||''),...r.checks.flatMap(c=>[c.label,c.detail])].join(' ').toLocaleLowerCase('zh-CN');
+  if(!blob.includes(f.q))return false;
+ }
+ return true;
+}
+function cardSummary(checks){
+ const order=['pass','running','waiting','fail','not_tested','blocked'],out=el('div','card-checks');out.setAttribute('aria-label','实际检查摘要');
+ for(const key of order){const n=checks.filter(c=>c.state===key).length;if(!n)continue;const chip=el('span','check-count',CHECK_STATES[key]+' '+n);chip.dataset.check=key;out.append(chip);}
+ return out;
+}
+function buildRoleCard(r){
+ const card=el('article','role-card');card.dataset.role=r.key;card.dataset.state=r.state;
+ const head=el('div','role-card-head'),ident=el('div','role-ident');add(ident,el('h3','role-name',r.name),el('p','role-discipline',r.discipline));add(head,ident,statePill(r.state));
+ const tags=el('div','project-tags');r.projects.forEach(k=>tags.append(el('span','project-tag',projectOf(k).shortName)));
+ const footer=el('div','role-footer');const time=el('div','role-time','最后记录 '+fmtStamp(r.observedAt)+' · '+fmtDate(r.observedAt).split('  ·')[0]);
+ const detail=el('button','role-detail','查看详情 ↗');detail.type='button';detail.dataset.detail=r.key;detail.setAttribute('aria-haspopup','dialog');detail.setAttribute('aria-label','查看'+r.name+'详情');detail.addEventListener('click',()=>openRole(r.key));
+ add(footer,time,detail);
+ add(card,head,tags,el('p','role-task',r.task),el('p','role-summary',r.summary),cardSummary(r.checks),footer);return card;
+}
+function renderRoles(){
+ const f=filters(),arr=current.roles.filter(r=>includeRole(r,f)),out=$('roleCards');out.replaceChildren();$('resultCount').textContent=arr.length+' / '+current.roles.length+' 职责';
+ if(!arr.length){const empty=el('div','empty-state');add(empty,el('strong','','没有符合条件的角色'),el('span','','这只表示当前快照与所选筛选没有匹配项，不代表所有工作不存在。'));out.append(empty);return;}
+ arr.forEach(r=>out.append(buildRoleCard(r)));
+}
+function attentionRow(label,detail,state,who,key,ownerType='role'){
+ const n=el('article','attention-item');n.dataset.check=state;const top=el('div','attention-top');add(top,statePill(state,true),el('span','who',who));add(n,top,el('h3','attention-title',label),el('p','attention-detail',detail));
+ const b=el('button','link-btn',ownerType==='role'?'查看角色证据 →':'查看项目验收 →');b.type='button';b.addEventListener('click',()=>ownerType==='role'?openRole(key):openProject(key));n.append(b);return n;
+}
+function renderAttention(){
+ const selected=$('projectFilter').value,box=$('attentionItems');box.replaceChildren();
+ const matching=allCheckRecords().filter(c=>(selected==='all'||c.projectSet.includes(selected))&&['fail','blocked','not_tested'].includes(c.state));
+ const rank={fail:0,blocked:1,not_tested:2};matching.sort((a,b)=>rank[a.state]-rank[b.state]);
+ const blockers=current.roles.filter(r=>r.blocker&&(selected==='all'||r.projects.includes(selected)));
+ $('attentionCount').textContent=(matching.length+blockers.length)+' 条记录';
+ for(const c of matching)box.append(attentionRow(c.label,c.detail,c.state,c.owner.name,c.owner.key,c.ownerType));
+ for(const r of blockers)box.append(attentionRow('依赖 / 待确认',r.blocker,'waiting',r.name,r.key));
+ if(!matching.length&&!blockers.length)box.append(el('div','empty-state','本筛选范围尚无失败、未测或阻塞记录。此为快照记录，不代表未来无风险。'));
+}
+function renderUpdates(){
+ const selected=$('projectFilter').value,box=$('updateItems');box.replaceChildren();
+ const rows=current.events.filter(x=>selected==='all'||x.project===selected).slice().sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt));
+ for(const x of rows){const li=el('article','update-row');const time=el('time','update-time',fmtTime(x.observedAt));time.dateTime=x.observedAt;const text=el('div','update-text');add(text,el('p','update-title',x.title),el('p','update-info',x.detail),statePill(x.state));add(li,time,text);box.append(li);}
+ if(!rows.length)box.append(el('div','empty-state','此项目尚无单独的最近记录。'));
+}
+function detailChecks(checks){
+ const list=el('ul','detail-list');for(const c of checks){const li=el('li');add(li,el('strong','',c.label),statePill(c.state,true),el('p','',c.detail));list.append(li);}return list;
+}
+function openDetail(title,state,meta,parts){
+ previousFocus=document.activeElement;
+ $('detailTitle').textContent=title;$('detailState').replaceChildren(statePill(state));$('detailMeta').textContent=meta;$('detailContent').replaceChildren(...parts);
+ const dialog=$('roleDialog');if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+ $('closeDetail').focus();
+}
+function openRole(key){
+ const r=roleOf(key);if(!r)return;
+ const parts=[el('h3','','正在做什么 / 当前任务'),el('p','detail-task',r.task),el('p','',r.summary),el('h3','','验收检查 · 每项独立标注'),detailChecks(r.checks)];
+ const proof=el('ul','evidence-list');r.evidence.forEach(v=>proof.append(el('li','',v)));if(r.evidence.length)addEvidence();
+ function addEvidence(){parts.push(el('h3','','已记录的证据'),proof);}
+ parts.push(el('h3','','下一步'),el('p','',r.next));
+ if(r.blocker){const b=el('div','detail-blocker');add(b,el('strong','','依赖 / 阻塞'),el('p','',r.blocker));parts.push(b);}
+ parts.push(el('h3','','时间与边界'),el('p','','快照记录：'+fmtDate(r.observedAt)+' '+fmtStamp(r.observedAt)+(r.lastUpdateAt?'；单组更新：'+fmtDate(r.lastUpdateAt)+' '+fmtStamp(r.lastUpdateAt):'；单组具体更新时间未单独报告。')));
+ openDetail(r.name,r.state,r.discipline+' · '+r.projects.map(k=>projectOf(k).shortName).join(' / '),parts);
+}
+function openProject(key){
+ const p=projectOf(key);if(!p)return;
+ openDetail(p.name,p.state,p.phase+' · '+fmtDate(p.observedAt)+' '+fmtStamp(p.observedAt),[el('h3','','项目状态'),el('p','',p.summary),el('h3','','项目验收项'),detailChecks(p.checks),el('h3','','下一步'),el('p','',p.next)]);
+}
+function closeDetail(){
+ const dialog=$('roleDialog');if(dialog.open){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
+}
+$('closeDetail').addEventListener('click',closeDetail);
+$('roleDialog').addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus();previousFocus=null;});
+$('coordinatorBtn').addEventListener('click',()=>{const r=roleOf('coordination');if(r)openRole(r.key);else updateMessage('当前快照未记录协调角色；没有推测其工作情况。');});
+function renderViews(){renderProjectFlow();renderMetrics();renderRoles();renderAttention();renderUpdates();}
+function renderAll(){renderFilters();$('schemaLabel').textContent='v'+current.schemaVersion;$('snapshotNote').textContent=current.snapshotNote;renderViews();updateFreshness();}
+for(const id of ['projectFilter','stateFilter','scopeFilter'])$(id).addEventListener('change',renderViews);
+$('searchFilter').addEventListener('input',renderRoles);
+$('resetFilters').addEventListener('click',()=>{$('searchFilter').value='';setFilter('all','all',false,'all');});
+function canonical(value){if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';return JSON.stringify(value);}
+function acceptSnapshot(doc,kind){
+ const incoming=Date.parse(doc.snapshotAt),active=Date.parse(current.snapshotAt);
+ assert(incoming>=active,'读取到比当前更旧的源快照');
+ assert(incoming!==active||canonical(doc)===canonical(current),'同一快照时间内容不一致');
+ if(kind!=='本地导入'&&source==='本地导入'&&incoming===active)return false;
+ current=doc;source=kind;lastReadAt=new Date().toISOString();fetchFailed=false;renderAll();return true;
+}
+function parseBytes(bytes){
+ assert(bytes.byteLength<=MAX_BYTES,'状态文件超过200 KB');
+ let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw new Error('状态文件不是有效UTF-8');}
+ let doc;try{doc=JSON.parse(text);}catch(_){throw new Error('状态文件不是有效JSON');}
+ return validateSnapshot(doc);
+}
+async function cappedReply(res){
+ const header=Number(res.headers.get('content-length'));assert(!Number.isFinite(header)||header<=MAX_BYTES,'状态文件超过200 KB');
+ if(!res.body||!res.body.getReader){const buf=await res.arrayBuffer();assert(buf.byteLength<=MAX_BYTES,'状态文件超过200 KB');return buf;}
+ const reader=res.body.getReader();const chunks=[];let size=0;
+ try{while(true){const part=await reader.read();if(part.done)break;size+=part.value.byteLength;if(size>MAX_BYTES){await reader.cancel();throw new Error('状态文件超过200 KB');}chunks.push(part.value);}}
+ finally{reader.releaseLock();}
+ const bytes=new Uint8Array(size);let i=0;for(const c of chunks){bytes.set(c,i);i+=c.byteLength;}return bytes;
+}
+const ONLINE_MODE=['http:','https:'].includes(location.protocol);
+const safeErrors=new Set(['不支持此状态版本','读取到比当前更旧的源快照','状态文件超过200 KB','状态文件不是有效JSON','状态文件不是有效UTF-8','同一快照时间内容不一致','同源状态文件读取失败','已完成或失败角色必须有证据']);
+function validationMessage(e){
+ const msg=e instanceof Error?e.message:'';
+ return safeErrors.has(msg)||/^(?:快照|项目|角色|记录|最近记录|证据|任务|阻塞说明|状态|过期阈值|项目名称|项目简称|项目阶段|项目说明|项目下一步|角色名称|职责|角色说明|角色下一步|记录标题|记录说明|快照说明).*(?:无效|格式无效|不匹配|超出快照时间|禁止展示的内容|重复记录|必须为文本|不合法)$/.test(msg)?msg:'文件内容不符合状态规范';
+}
+async function requestStatus(url,kind){
+ let timer,controller;
+ try{
+  const dest=new URL(url,location.href);
+  if(kind==='同源状态文件')assert(dest.origin===location.origin,'状态文件必须同源');
+  else assert(PUBLIC_STATUS_URL!==null&&dest.href===PUBLIC_STATUS_URL&&dest.protocol==='https:','远端状态源未配置');
+  controller=new AbortController();timer=setTimeout(()=>controller.abort(),8000);
+  const res=await fetch(dest,{cache:'no-store',credentials:kind==='同源状态文件'?'same-origin':'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+  if(!res.ok)throw new Error('同源状态文件读取失败');
+  return parseBytes(await cappedReply(res));
+ }finally{if(timer)clearTimeout(timer);}
+}
+async function refreshStatus(manual=false){
+ if(!ONLINE_MODE){if(manual)updateMessage('本地文件模式不发起网络请求；可导入本地 status.json。当前仍显示有效快照。');updateFreshness();return;}
+ if(refreshRunning)return;
+ refreshRunning=true;refreshStartedAt=Date.now();$('refreshBtn').disabled=true;
+ const epoch=importEpoch;
+ let remoteError=false,lastError;
+ const candidates=PUBLIC_STATUS_URL?[{url:PUBLIC_STATUS_URL,kind:'固定公开状态源'},{url:'status.json',kind:'同源状态文件'}]:[{url:'status.json',kind:'同源状态文件'}];
+ try{
+  for(const point of candidates){
+   try{
+    const doc=await requestStatus(point.url,point.kind);
+    if(epoch!==importEpoch&&Date.parse(doc.snapshotAt)<=Date.parse(current.snapshotAt))return;
+    const loaded=acceptSnapshot(doc,point.kind);
+    fetchFailed=false;
+    if(!loaded){lastReadAt=new Date().toISOString();updateMessage('已读取有效状态文件，仍保留同时间的本地导入快照。');}
+    else updateMessage((remoteError?'固定公开源读取失败；已验证同源备用状态文件。':point.kind+'已验证。')+' 页面只展示其中已写入的快照，不表示角色正在连续在线。','success');
+    return;
+   }catch(e){lastError=e;if(point.kind==='固定公开状态源')remoteError=true;}
+  }
+  if(epoch===importEpoch){fetchFailed=true;lastReadAt=new Date().toISOString();const extra=lastError?.message==='同源状态文件读取失败'?'同源状态文件读取失败':validationMessage(lastError);updateMessage(extra+'；已保留本页最后一份有效快照。请核对源文件或手动导入。','error');}
+ }finally{refreshRunning=false;$('refreshBtn').disabled=false;updateFreshness();}
+}
+$('refreshBtn').addEventListener('click',()=>refreshStatus(true));
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async()=>{
+ const f=$('importFile').files?.[0];$('importFile').value='';if(!f)return;importEpoch++;
+ try{assert(f.size<=MAX_BYTES,'状态文件超过200 KB');const doc=parseBytes(await f.arrayBuffer());acceptSnapshot(doc,'本地导入');updateMessage('本地JSON已校验并在当前页显示；不会上传文件或写入服务器。','success');}
+ catch(e){updateMessage('导入失败：'+validationMessage(e)+'。已保留本页最后一份有效快照。','error');}
+ updateFreshness();
+});
+$('syncNote').textContent=ONLINE_MODE?(PUBLIC_STATUS_URL?'每60秒读取固定公开状态源，失败时试同源文件；非连续监控。':'每60秒尝试读取同源文件；非连续监控。按源快照时间判断过期。'):'本地文件模式：内置快照可离线使用；手动导入本地JSON，不发起网络请求。';
+renderAll();
+if(ONLINE_MODE){updateMessage('已显示内置快照，正在尝试读取状态文件。');refreshStatus();setInterval(()=>{if(!document.hidden)refreshStatus();},REFRESH_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-refreshStartedAt>=REFRESH_MS)refreshStatus();});}
+else updateMessage('离线文件模式：当前为内置真实快照；导入新JSON可更新本页，文件不会上传。');
+setInterval(updateFreshness,15000);
+</script>
+</body>
+</html>

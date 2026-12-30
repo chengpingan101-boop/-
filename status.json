@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-30T18:43:59+08:00",
+  "snapshotAt": "2026-12-30T18:56:19+08:00",
   "staleAfterMinutes": 60,
-  "snapshotNote": "18:43:59核实批次：实际6个执行子代理，3个运行、3个当前任务完成；协调职责另计。这里是核实快照，不是连续在线轨迹。",
+  "snapshotNote": "18:56:19核实：6个真实执行子代理，4个运行、2个当前任务完成；协调职责另计。16个规划岗位单列，兼岗不增加人数，未核实不算在线。",
   "projects": [
     {
       "key": "garden",
       "name": "园林项目",
       "shortName": "园林项目",
       "state": "running",
-      "phase": "近景细节精修 · 二审进行中",
-      "summary": "独立模型近景精修，保留已验收原包和既有正式场景边界。",
-      "next": "完成独立候选的真实视觉对照与技术二审；随后验证本机正式场景合并。",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "phase": "近景细节精修 · 最终文件核验",
+      "summary": "桥岸最终独立精雕包已验证，三处真实同角度对照已通过局部美术复核，另外两处正式补充包收尾。",
+      "next": "完成亭与秋枫精修包核验，再整理正式工程交接。",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "checks": [
         {
           "label": "原主交付包验收",
@@ -22,7 +22,7 @@
         {
           "label": "本轮精修二审",
           "state": "running",
-          "detail": "建筑、生态、桥岸正在各自精修与最终视觉验证。"
+          "detail": "桥岸最终包完成，三处对照独立视觉通过；亭与秋枫最终文件收尾。"
         },
         {
           "label": "正式场景合并与实机",
@@ -39,7 +39,7 @@
       "phase": "技术检查已过 · 待审核",
       "summary": "独立研究模块技术检查已通过；保留既有主站和主分支，不捏造数据。",
       "next": "等待审核确认后再决定是否调整；未确认前不发布。",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "checks": [
         {
           "label": "技术与独立检查",
@@ -62,11 +62,11 @@
       "key": "command",
       "name": "指挥中心",
       "shortName": "指挥中心",
-      "state": "completed",
-      "phase": "首版上线 · 实际快照维护",
-      "summary": "独立页面已上线，公开脱敏状态源和在线筛选已实际验证。",
-      "next": "按真实任务变化更新状态快照；不将完成或等待视为偷懒。",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "state": "running",
+      "phase": "已上线 · 扩展16规划岗位",
+      "summary": "原网页已上线，正在扩展16规划岗位，与实际执行者明确分开。",
+      "next": "验收扩展面板与新快照，正式更新后继续核实。",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "checks": [
         {
           "label": "状态数据校验",
@@ -87,6 +87,11 @@
           "label": "真实手机硬件",
           "state": "not_tested",
           "detail": "已做手机尺寸模拟，尚未实际用户手机硬件测试。"
+        },
+        {
+          "label": "规划岗位覆盖",
+          "state": "running",
+          "detail": "原8+8专业岗位名册扩展；实际执行人数仍只按独立代理统计。"
         }
       ]
     }
@@ -102,15 +107,17 @@
       "primaryProject": "garden",
       "state": "running",
       "task": "建筑近景高档精雕与对照渲染",
-      "summary": "精雕高档148,500三角面，实际路线与三档WebGL通过；材质收尾已回归，最终同镜头渲染继续。",
+      "summary": "新增真实木构纹理与海棠透空、瓦当浅雕；三组实际无雾同角度前后对照已完成，美术复核通过，最终独立包正在收尾。",
       "evidence": [
         "实际几何与路线通过",
         "三档WebGL通过",
-        "弧形檐木连续纹理坐标验证通过"
+        "弧形檐木连续纹理坐标验证通过",
+        "三组实际同镜头对照完成",
+        "独立美术复核通过"
       ],
-      "next": "完成固定镜头Cycles前后对照，再交独立美术质检。",
+      "next": "完成独立高档素材收包、最终文件核对。",
       "blocker": "",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -125,8 +132,8 @@
         },
         {
           "label": "固定镜头Cycles前后对照",
-          "state": "running",
-          "detail": "精确前后对照尚未齐。"
+          "state": "pass",
+          "detail": "三组实际前后对照已完成，独立美术复核通过。"
         },
         {
           "label": "材质与纹理坐标收尾",
@@ -145,15 +152,17 @@
       "primaryProject": "garden",
       "state": "running",
       "task": "局部岩石孔洞与植被近景精修",
-      "summary": "已修复首次颜色异常，二次精雕真实穿孔与路线通过；近景草叶继续处理，最终视觉待验。",
+      "summary": "秋枫岩石与树根、亭内三组实际同机位对照已完成；颜色异常修复保留记录，美术复核通过，气候预览和最终包仍在收尾。",
       "evidence": [
         "首次GLB颜色异常已修复",
         "31,542条路线探针通过",
-        "局部岩石35/35通孔检查通过"
+        "局部岩石35/35通孔检查通过",
+        "三组真实近景前后对照",
+        "秋高档343,284三角面、独立美术复核通过"
       ],
-      "next": "完成草叶修整、实际回导与同角度对照渲染。",
+      "next": "完成气候试镜及最终独立精修包校验。",
       "blocker": "",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -173,8 +182,8 @@
         },
         {
           "label": "局部石孔视觉精修",
-          "state": "running",
-          "detail": "仍在进行，尚未完成最终视觉二审。"
+          "state": "pass",
+          "detail": "三组同镜头实际视觉对照通过；尚未核实正式整园。"
         }
       ]
     },
@@ -186,17 +195,18 @@
         "garden"
       ],
       "primaryProject": "garden",
-      "state": "running",
+      "state": "completed",
       "task": "桥岸高档精雕与电影试镜验证",
-      "summary": "水线与石工最终技术回归通过；原低档、原水面和路径保持，最终同镜Cycles对照与冷天光试镜继续。",
+      "summary": "桥岸独立可选高档精雕最终包已完成，真实对照、冷天光试镜与独立美术复核通过；正式场景合并未测。",
       "evidence": [
-        "原低档和水面路径保留",
-        "19/19实际浏览器回归及额外装卸测试通过",
-        "首张实际同角度Cycles拱券对照已生成"
+        "原低档与水面路径不变",
+        "19/19实际WebGL及额外装卸测试通过",
+        "三组真实同机位对照、实际冷天光试镜通过",
+        "独立美术复核通过"
       ],
-      "next": "完成三组Cycles对照及电影试镜，交协调者二审。",
+      "next": "待正式场景合并及用户实机性能验收。",
       "blocker": "",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -216,8 +226,8 @@
         },
         {
           "label": "Cycles三组对照及电影试镜",
-          "state": "running",
-          "detail": "真实对照与电影试镜尚待完成。"
+          "state": "pass",
+          "detail": "实际三组对照及冷天光试镜完成；不是正式整园效果。"
         }
       ]
     },
@@ -238,7 +248,7 @@
       ],
       "next": "本机正式工程对照实际诗库及挂点，验收后再合并。",
       "blocker": "实际既有诗库尚未核对。",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -267,18 +277,18 @@
         "command"
       ],
       "primaryProject": "command",
-      "state": "completed",
-      "task": "指挥中心独立验收与快照维护工具",
-      "summary": "当前指挥中心独立验收完成：88项浏览器测试、8项固定远端模拟、55项数据校验和7项公开静态检查通过。",
+      "state": "running",
+      "task": "两团队十六规划岗位扩展与独立验收",
+      "summary": "实际执行角色与原16个规划岗位双区扩展开发中，旧版真实88项回归通过；新岗位独立测试继续。",
       "evidence": [
         "独立浏览器88项通过",
         "固定远端模拟8项通过",
         "55项数据校验及7项公开检查通过",
         "原园林主包与140项WebGL已通过"
       ],
-      "next": "等待新的实际工程候选；维护公开脱敏快照。",
+      "next": "完成16岗位浏览器与严格状态校验，再在原网站部署。",
       "blocker": "",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -300,6 +310,11 @@
           "label": "正式园林场景合并",
           "state": "not_tested",
           "detail": "实际正式场景尚未合并。"
+        },
+        {
+          "label": "岗位名册扩展",
+          "state": "running",
+          "detail": "实际角色统计与规划岗位分离，旧有88项回归已通过，新版发布前验收进行中。"
         }
       ]
     },
@@ -312,17 +327,19 @@
         "command"
       ],
       "primaryProject": "command",
-      "state": "completed",
-      "task": "指挥中心页面与视觉验收",
-      "summary": "独立页面已完成；桌面及两种窄屏模拟全部检查通过，园林新精雕素材仍待齐再做视觉二审。",
+      "state": "running",
+      "task": "三新增场景真实同角度美术二审",
+      "summary": "桥岸最终包与三处实际同机位近景均已复核，局部精修确有提升；亭、秋枫最终包待核对。",
       "evidence": [
         "三个模拟尺寸实际通过",
         "独立页面公开脱敏通过",
-        "园林美术精修验收方向已整理"
+        "园林美术精修验收方向已整理",
+        "桥岸独立最终包107项CRC及实际图像匹配",
+        "三处真实近景对照独立视觉复核"
       ],
-      "next": "等待三个精确模型候选后做实际前后对照。",
-      "blocker": "等待各场景最后精雕图及模型。",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "next": "复核亭和秋枫最终文件与照片证据，标明残存局限。",
+      "blocker": "等待亭与秋枫最终精修包。",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -337,8 +354,8 @@
         },
         {
           "label": "园林新精雕视觉终验",
-          "state": "waiting",
-          "detail": "等待精修候选及同角度实际渲染。"
+          "state": "running",
+          "detail": "三处真实对照局部视觉通过，桥岸最终包已核；其余两处最终包尚待核对。"
         }
       ]
     },
@@ -354,15 +371,15 @@
       "primaryProject": "command",
       "state": "running",
       "task": "跨项目调度与真实交付核验",
-      "summary": "实际核对6个执行子代理：3个运行、3个所派任务完成；协调职责另计。已核验指挥中心公开源码、在线状态源与筛选。",
+      "summary": "当前6个执行子代理4个运行、2个完成所派任务；另有协调职责。两队16个规划岗位单独记录，兼岗不计算成多名代理。",
       "evidence": [
         "核对六个执行职责",
         "线上状态源及筛选实际验证",
         "原项目保持不变"
       ],
-      "next": "按后续真实任务变化刷新公开工作快照，继续项目验收。",
+      "next": "核对最终候选，并验证岗位扩展上线后继续实际快照维护。",
       "blocker": "",
-      "observedAt": "2026-12-30T18:43:59+08:00",
+      "observedAt": "2026-12-30T18:56:19+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -373,7 +390,401 @@
         {
           "label": "其他项目协调",
           "state": "running",
-          "detail": "后续精修及审核继续。"
+          "detail": "园林精修终验与指挥中心16岗位扩展进行中；研究平台待审核。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-art",
+      "name": "美术建筑负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "建筑、生态、美术质检职责共同覆盖",
+      "summary": "建筑和生态正在真实近景精修收包，桥岸局部验收已完成；视觉复核进行。",
+      "evidence": [
+        "实际同机位渲染对照；桥岸可选精雕独立验收通过"
+      ],
+      "next": "待最终包及正式场景验收",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "建筑和生态正在真实近景精修收包，桥岸局部验收已完成；视觉复核进行。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-performance",
+      "name": "技术性能负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "waiting",
+      "task": "技术验证与整合职责共同覆盖",
+      "summary": "独立样板四季及LOD组合、140项WebGL验收已通过；真实用户设备未验证。",
+      "evidence": [
+        "独立样板140项WebGL检查；桥岸19项实际检查"
+      ],
+      "next": "等待实际正式工程与设备验证",
+      "blocker": "正式工程与设备未接入",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "独立样板四季及LOD组合、140项WebGL验收已通过；真实用户设备未验证。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-culture",
+      "name": "诗词文化负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "completed",
+      "task": "诗词文化组负责独立文化适配",
+      "summary": "三处9首古诗及22条出处已完成，原正式诗库与挂点仍未核实。",
+      "evidence": [
+        "9首及22出处；文化适配验收"
+      ],
+      "next": "实际正式诗库和挂点核对",
+      "blocker": "原诗库尚未核对",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "三处9首古诗及22条出处已完成，原正式诗库与挂点仍未核实。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-qa",
+      "name": "质量验收负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "独立技术QA、美术质检职责共同覆盖",
+      "summary": "桥岸实测与独立美术验收通过，另外两处候选精修收尾与哈希终验尚待完成。",
+      "evidence": [
+        "桥岸19项WebGL及独立实图审查"
+      ],
+      "next": "汇总真实验收证据，随后做正式场景测试",
+      "blocker": "正式场景未接入",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "桥岸实测与独立美术验收通过，另外两处候选精修收尾与哈希终验尚待完成。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-engineering",
+      "name": "工程管理负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "总协调与整合职责共同覆盖",
+      "summary": "主交付包已保存，精修候选单独管理；正式场景尚未合并。",
+      "evidence": [
+        "主交付包及版本保护已检查"
+      ],
+      "next": "锁定精修补充包与交接说明",
+      "blocker": "实际正式工程尚未提供",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "主交付包已保存，精修候选单独管理；正式场景尚未合并。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-audio",
+      "name": "配乐声音负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "配乐与声音待实际工程接入",
+      "summary": "没有可核实独立在线执行者或完成的本轮声音验收。",
+      "evidence": [],
+      "next": "待提供授权音频及正式工程后检查",
+      "blocker": "未分配独立执行者，声音效果未验证",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "没有可核实独立在线执行者或完成的本轮声音验收。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-ui",
+      "name": "UI设计负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "原界面保留，实际交互验收待确认",
+      "summary": "本轮独立精修重点是资产，未验证正式界面或移动端真实设备。",
+      "evidence": [],
+      "next": "待正式工程核查界面与移动适配",
+      "blocker": "本轮无独立UI执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "本轮独立精修重点是资产，未验证正式界面或移动端真实设备。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-publicity",
+      "name": "宣传策划负责人",
+      "discipline": "未核实",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "宣传片方案已整理，外部制作状态未核实",
+      "summary": "已整理拍摄方案；外部工程当前制作进度不在此看板监控范围。",
+      "evidence": [],
+      "next": "等待实际宣传片与授权素材验收",
+      "blocker": "外部制作状态无法核实",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "已整理拍摄方案；外部工程当前制作进度不在此看板监控范围。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-thought",
+      "name": "投资思想研究负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "投资思想整理与出处审查",
+      "summary": "此项目已有独立研究模块，当前未核实该岗位独立在线执行者。",
+      "evidence": [],
+      "next": "待进一步分配与核验证据",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "此项目已有独立研究模块，当前未核实该岗位独立在线执行者。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-fundamentals",
+      "name": "企业基本面研究负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "企业经营及真实证据",
+      "summary": "项目已有证据链研究功能，未核实该岗位独立在线状态。",
+      "evidence": [],
+      "next": "待确认岗位分配及企业资料",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "项目已有证据链研究功能，未核实该岗位独立在线状态。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-data",
+      "name": "市场数据负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "真实数据来源、日期及单位",
+      "summary": "项目已修复已知单位转换缺陷；当前独立数据职责未核实。",
+      "evidence": [],
+      "next": "继续按来源和单位检查",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "项目已修复已知单位转换缺陷；当前独立数据职责未核实。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-quant",
+      "name": "量化研究负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "策略规则及回测验证",
+      "summary": "独立模块已有技术验收，不据此推断某个代理在线。",
+      "evidence": [],
+      "next": "核实独立分工与数据真实有效性",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "独立模块已有技术验收，不据此推断某个代理在线。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-risk",
+      "name": "风险合规负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "风险控制与合规边界",
+      "summary": "独立研究模块有风险检查，当前独立岗位执行状态未获核实。",
+      "evidence": [],
+      "next": "核实具体任务和风险证据",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "独立研究模块有风险检查，当前独立岗位执行状态未获核实。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-engineering",
+      "name": "软件工程负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "架构与版本管理",
+      "summary": "独立模块候选已完成技术验收；原站不改，发布等待审核。",
+      "evidence": [],
+      "next": "在批准后核实独立版本交付",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "独立模块候选已完成技术验收；原站不改，发布等待审核。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-product",
+      "name": "产品与UI负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "界面美术与研究体验",
+      "summary": "当前独立模块界面仍待最终审核，不虚报满意度。",
+      "evidence": [],
+      "next": "等待审核确认界面",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前独立模块界面仍待最终审核，不虚报满意度。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-audit",
+      "name": "独立审计负责人",
+      "discipline": "未核实",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "数据来源和计算独立验收",
+      "summary": "项目已有213项技术和12项独立检查通过，当前岗位在线状态未核实。",
+      "evidence": [],
+      "next": "继续核对实际审计和发布结果",
+      "blocker": "无当前独立执行者记录",
+      "observedAt": "2026-12-30T18:56:19+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "项目已有213项技术和12项独立检查通过，当前岗位在线状态未核实。"
         }
       ]
     }
@@ -477,6 +888,33 @@
       "title": "最新角色核实",
       "detail": "6个执行子代理中3个运行、3个当前任务完成，协调另计。",
       "observedAt": "2026-12-30T18:43:59+08:00"
+    },
+    {
+      "key": "bridge-closeup-complete",
+      "project": "garden",
+      "role": "bridge",
+      "state": "completed",
+      "title": "桥岸精雕独立候选验收完成",
+      "detail": "实际同机位对照、冷天光试镜、19项WebGL与独立美术验收通过。整园实机未测。",
+      "observedAt": "2026-12-30T18:56:19+08:00"
+    },
+    {
+      "key": "visual-closeup-review",
+      "project": "garden",
+      "role": "visual",
+      "state": "running",
+      "title": "三处精雕真实同角度复核",
+      "detail": "局部几何与材质均确有提升；两处最终包尚待核验，非整园电影级实测。",
+      "observedAt": "2026-12-30T18:56:19+08:00"
+    },
+    {
+      "key": "roster-extension",
+      "project": "command",
+      "role": "integration",
+      "state": "running",
+      "title": "规划岗位覆盖扩展",
+      "detail": "两团队8+8规划岗位单列，真实代理统计不变，未核实岗位不得编造成在线。",
+      "observedAt": "2026-12-30T18:56:19+08:00"
     }
   ]
 }

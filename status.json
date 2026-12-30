@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-30T18:33:51+08:00",
+  "staleAfterMinutes": 60,
+  "snapshotNote": "18:33:51核实批次：实际记录6个执行子代理与1个协调职责。各角色为同批观察，并非连续在线状态。",
+  "projects": [
+    {
+      "key": "garden",
+      "name": "园林项目",
+      "shortName": "园林项目",
+      "state": "running",
+      "phase": "近景细节精修 · 二审进行中",
+      "summary": "独立模型近景精修，保留已验收原包和既有正式场景边界。",
+      "next": "完成独立候选的真实视觉对照与技术二审；随后验证本机正式场景合并。",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "checks": [
+        {
+          "label": "原主交付包验收",
+          "state": "pass",
+          "detail": "已核实原主包约288 MB，140项WebGL检查通过；不是本轮精修合并。"
+        },
+        {
+          "label": "本轮精修二审",
+          "state": "running",
+          "detail": "建筑、生态、桥岸正在各自精修与最终视觉验证。"
+        },
+        {
+          "label": "正式场景合并与实机",
+          "state": "not_tested",
+          "detail": "实际正式场景工程尚未接入，合并及实机未验证。"
+        }
+      ]
+    },
+    {
+      "key": "finance",
+      "name": "研究平台",
+      "shortName": "研究平台",
+      "state": "waiting",
+      "phase": "技术检查已过 · 待审核",
+      "summary": "独立研究模块技术检查已通过；保留既有主站和主分支，不捏造数据。",
+      "next": "等待审核确认后再决定是否调整；未确认前不发布。",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "checks": [
+        {
+          "label": "技术与独立检查",
+          "state": "pass",
+          "detail": "213项技术检查及12项独立检查已通过。"
+        },
+        {
+          "label": "审核确认",
+          "state": "waiting",
+          "detail": "等待审核确认。"
+        },
+        {
+          "label": "正式发布",
+          "state": "waiting",
+          "detail": "尚未确认发布；既有主分支不变。"
+        }
+      ]
+    },
+    {
+      "key": "command",
+      "name": "指挥中心",
+      "shortName": "指挥中心",
+      "state": "running",
+      "phase": "独立页面开发 · 规范与QA",
+      "summary": "汇总真实角色任务、验收、失败与未测事项；不假装连续监控。",
+      "next": "完成独立页面的实际浏览器验收并核实发布边界。",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "checks": [
+        {
+          "label": "状态数据规范与校验边界",
+          "state": "pass",
+          "detail": "53项校验器边界检查已通过。"
+        },
+        {
+          "label": "独立页面开发",
+          "state": "running",
+          "detail": "正在实施真实状态页面与浏览器测试。"
+        },
+        {
+          "label": "最终网页浏览器复验",
+          "state": "not_tested",
+          "detail": "截至本批记录，最终页面尚待独立浏览器复验。"
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "key": "architecture",
+      "name": "建筑精雕组",
+      "discipline": "造型 · 木构 · 材质",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "建筑近景高档精雕与对照渲染",
+      "summary": "高档模型148,500三角面，实际通行路径与三档WebGL均通过；固定镜头Cycles前后对照尚未齐。",
+      "evidence": [
+        "高档精雕模型148,500三角面",
+        "实际通行路径、WebGL三档检查通过"
+      ],
+      "next": "完成固定镜头Cycles前后对照，再交独立美术质检。",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "精雕几何与实际通行路径",
+          "state": "pass",
+          "detail": "高档148,500三角面，通行路径检查通过。"
+        },
+        {
+          "label": "WebGL三档",
+          "state": "pass",
+          "detail": "高、中、低档检查均通过。"
+        },
+        {
+          "label": "固定镜头Cycles前后对照",
+          "state": "running",
+          "detail": "精确前后对照尚未齐。"
+        }
+      ]
+    },
+    {
+      "key": "ecology",
+      "name": "季节生态组",
+      "discipline": "岩石 · 植被 · 材质",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "局部岩石孔洞与植被近景精修",
+      "summary": "首次回导颜色异常已发现并修复；修改后的真实GLB回导及31,542条路线探针已通过，继续局部石孔视觉精修。",
+      "evidence": [
+        "颜色异常的数据修复后，实际GLB回导通过",
+        "31,542条路线探针通过"
+      ],
+      "next": "完成局部石孔视觉精修和真实对照图。",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "首次GLB回导颜色",
+          "state": "fail",
+          "detail": "历史首次颜色回导异常，已修复并完成后续复验；此失败记录保留。"
+        },
+        {
+          "label": "修复后GLB真实回导",
+          "state": "pass",
+          "detail": "颜色修复后实际回导已通过。"
+        },
+        {
+          "label": "路线探针",
+          "state": "pass",
+          "detail": "31,542条路线探针已通过。"
+        },
+        {
+          "label": "局部石孔视觉精修",
+          "state": "running",
+          "detail": "仍在进行，尚未完成最终视觉二审。"
+        }
+      ]
+    },
+    {
+      "key": "bridge",
+      "name": "桥岸技术QA组",
+      "discipline": "石作 · 水岸 · 验收",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "running",
+      "task": "桥岸高档精雕与电影试镜验证",
+      "summary": "低档及原水面、路径保持；实际回导与最终技术19/19 WebGL检查通过，三组Cycles对照和电影试镜待完成。",
+      "evidence": [
+        "原低档、水面与路径保持",
+        "实际回导通过，最终19/19 WebGL技术检查通过"
+      ],
+      "next": "完成三组Cycles对照及电影试镜，交协调者二审。",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "原水面/低档/路径边界",
+          "state": "pass",
+          "detail": "原水面、路径与低档保持不变。"
+        },
+        {
+          "label": "精雕高档真实回导",
+          "state": "pass",
+          "detail": "实际GLB回导通过。"
+        },
+        {
+          "label": "WebGL最终技术验收",
+          "state": "pass",
+          "detail": "19/19最终WebGL检查通过。"
+        },
+        {
+          "label": "Cycles三组对照及电影试镜",
+          "state": "running",
+          "detail": "真实对照与电影试镜尚待完成。"
+        }
+      ]
+    },
+    {
+      "key": "culture",
+      "name": "诗词文化组",
+      "discipline": "内容 · 出处 · 文化适配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "completed",
+      "task": "三处文化内容适配",
+      "summary": "9首古诗及22条出处的适配已完成；实际既有诗库去重仍未测试，实际正式场景尚未合并。",
+      "evidence": [
+        "9首诗和22条出处已整理",
+        "文化适配内容已通过检查"
+      ],
+      "next": "本机正式工程对照实际诗库及挂点，验收后再合并。",
+      "blocker": "实际既有诗库尚未核对。",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "诗词与出处适配",
+          "state": "pass",
+          "detail": "9首诗、22条出处已完成。"
+        },
+        {
+          "label": "实际既有诗库去重",
+          "state": "not_tested",
+          "detail": "真实诗库尚未核对。"
+        },
+        {
+          "label": "正式场景挂点合并",
+          "state": "not_tested",
+          "detail": "实际正式场景尚未合并。"
+        }
+      ]
+    },
+    {
+      "key": "integration",
+      "name": "整合与验证组",
+      "discipline": "版本 · 规范 · 独立QA",
+      "projects": [
+        "garden",
+        "command"
+      ],
+      "primaryProject": "command",
+      "state": "running",
+      "task": "指挥中心状态规范与独立浏览器QA",
+      "summary": "原园林主交付包已验收，当前转入指挥中心数据校验与独立QA；53项校验器边界测试通过，最终网页浏览器复验待完成。",
+      "evidence": [
+        "原主交付包约288 MB，140项WebGL检查通过",
+        "指挥中心53项校验器边界检查通过"
+      ],
+      "next": "独立验证最终页面的异常、筛选、刷新与手机操作；园林精修待二审。",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "原园林交付包及WebGL",
+          "state": "pass",
+          "detail": "原主包和140项WebGL检查已通过。"
+        },
+        {
+          "label": "指挥中心数据校验器边界",
+          "state": "pass",
+          "detail": "53项边界检查通过。"
+        },
+        {
+          "label": "最终网页浏览器复验",
+          "state": "running",
+          "detail": "待最终精确页面提交后复验。"
+        },
+        {
+          "label": "正式园林场景合并",
+          "state": "not_tested",
+          "detail": "实际正式场景尚未合并。"
+        }
+      ]
+    },
+    {
+      "key": "visual",
+      "name": "美术质检与界面组",
+      "discipline": "视觉协调 · 前端设计",
+      "projects": [
+        "garden",
+        "command"
+      ],
+      "primaryProject": "command",
+      "state": "running",
+      "task": "指挥中心视觉与前端开发",
+      "summary": "园林统一美术验收方向已形成；精修候选待齐期间实施指挥中心页面，目前在工作。",
+      "evidence": [
+        "已整理园林真实预览的精修与验收方向",
+        "保留原已验收资产，不重复改造"
+      ],
+      "next": "完成指挥中心页面；之后核验三个精确模型候选。",
+      "blocker": "园林精修候选尚未齐备，不妨碍当前页面开发。",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "园林统一美术验收方向",
+          "state": "pass",
+          "detail": "具体精修意见及材质接入要求已整理。"
+        },
+        {
+          "label": "指挥中心开发",
+          "state": "running",
+          "detail": "当前在实施独立页面。"
+        },
+        {
+          "label": "园林精修独立视觉验收",
+          "state": "waiting",
+          "detail": "等待三个精确候选。"
+        }
+      ]
+    },
+    {
+      "key": "coordination",
+      "name": "项目协调与核验",
+      "discipline": "调度 · 证据 · 审核",
+      "projects": [
+        "garden",
+        "finance",
+        "command"
+      ],
+      "primaryProject": "command",
+      "state": "running",
+      "task": "跨项目调度与真实交付核验",
+      "summary": "协调实际六个执行子代理，另计协调职责；如实记录已完成、等待、失败、未测，维护既有工程边界。",
+      "evidence": [
+        "已核实六个执行子代理的当前批次状态",
+        "确认原有工程与发布边界"
+      ],
+      "next": "核验指挥中心及后续模型精修交付。",
+      "blocker": "",
+      "observedAt": "2026-12-30T18:33:51+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "跨项目团队调度",
+          "state": "running",
+          "detail": "实际协调各组状态和依赖。"
+        },
+        {
+          "label": "独立候选验收核验",
+          "state": "running",
+          "detail": "待最终页面和模型候选复验。"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "key": "e-architecture",
+      "project": "garden",
+      "role": "architecture",
+      "state": "running",
+      "title": "建筑精雕路径与三档检查通过",
+      "detail": "高档148,500三角面；固定Cycles前后对照未齐。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-ecology",
+      "project": "garden",
+      "role": "ecology",
+      "state": "failed",
+      "title": "首次颜色回导失败记录",
+      "detail": "已修复并通过实际回导与31,542条路线探针；历史失败仍保留。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-bridge",
+      "project": "garden",
+      "role": "bridge",
+      "state": "running",
+      "title": "桥岸19/19 WebGL技术检查通过",
+      "detail": "原水面、路径保留；三组Cycles及电影试镜待完成。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-culture",
+      "project": "garden",
+      "role": "culture",
+      "state": "completed",
+      "title": "文化适配内容验收通过",
+      "detail": "9首诗、22条出处；实际既有诗库及正式场景合并未测。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-integration",
+      "project": "command",
+      "role": "integration",
+      "state": "running",
+      "title": "53项数据校验器边界检查通过",
+      "detail": "整合与验证组当前正在指挥中心独立QA。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-finance",
+      "project": "finance",
+      "role": "coordination",
+      "state": "waiting",
+      "title": "研究平台待审核",
+      "detail": "项目技术213项及独立12项检查已通过，未触碰既有主分支。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-command",
+      "project": "command",
+      "role": "visual",
+      "state": "running",
+      "title": "指挥中心独立页面开发",
+      "detail": "美术质检等待模型候选期间实施页面。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    },
+    {
+      "key": "e-coordination",
+      "project": "command",
+      "role": "coordination",
+      "state": "running",
+      "title": "协调者核实当前角色批次",
+      "detail": "6个实际执行子代理，其中5个运行，1个完成；协调职责另计。",
+      "observedAt": "2026-12-30T18:33:51+08:00"
+    }
+  ]
+}

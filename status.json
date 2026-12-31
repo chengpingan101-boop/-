@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-31T12:05:54+08:00",
+  "snapshotAt": "2026-12-31T17:54:23+08:00",
   "staleAfterMinutes": 60,
-  "snapshotNote": "12:05:54最终核实：园林独立资产及总体接入方案、研究平台独立源码及验收材料均已交付。园林正式工程与实际设备未测，研究平台待审核。六执行角色历史完成证据保留，当前在线未核实；本轮协调结项，定时更新停止，等待新任务。",
+  "snapshotNote": "17:54:23核实：三团队36规划岗位正式上线。当前四个建模及整合职责、独立美术审查在执行；人体独立交付完成证据保留，当前不再可见。指挥中心扩展已上线，协调另计。",
   "projects": [
     {
       "key": "garden",
@@ -93,10 +93,10 @@
       "name": "指挥中心",
       "shortName": "指挥中心",
       "state": "completed",
-      "phase": "完整岗位覆盖 · 最终状态核验",
-      "summary": "两队各8岗位完整覆盖，真实六执行角色与协调者单独显示；原站点更新和公开源码已验证，不将未核实岗位计为在线。",
-      "next": "按约结束本轮定时刷新；后续有真实新任务再更新。",
-      "observedAt": "2026-12-31T12:05:54+08:00",
+      "phase": "三团队36规划岗位 · 正式上线",
+      "summary": "原有16规划岗位、旧历史完整保留，新增20角色建模职责与第四项目。实际在线页面验证通过，规划席位与执行职责分别统计。",
+      "next": "保持后续真实任务证据与状态核验。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
       "checks": [
         {
           "label": "状态数据校验",
@@ -122,6 +122,48 @@
           "label": "规划岗位覆盖",
           "state": "pass",
           "detail": "88项原功能、112项岗位专项、7项公开静态、8项窄镜像模拟通过；新版本实际部署成功。"
+        },
+        {
+          "label": "36岗位名册扩展",
+          "state": "pass",
+          "detail": "正式第三版部署成功，线上36/36岗位、4项目；真实桌面筛选与独立岗位弹窗通过。"
+        }
+      ]
+    },
+    {
+      "key": "modeling",
+      "name": "角色建模项目",
+      "shortName": "角色建模",
+      "state": "running",
+      "phase": "角色参考整理 · 独立资产制作",
+      "summary": "角色独立人体已交付并真实回导，四个建模与整合职责及独立美术审查当前执行；首轮美术问题保留，整角和实机未验收。",
+      "next": "按实际分工推进几何、材质、骨骼绑定、GLB导出及独立实测。结束前不虚报完成。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "checks": [
+        {
+          "label": "参考与角色建模职责",
+          "state": "running",
+          "detail": "20规划职责中已有对应实际分工，角色制作组、整合验证组的执行已核实；尚未验收模型。"
+        },
+        {
+          "label": "可编辑模型及GLB导回",
+          "state": "not_tested",
+          "detail": "角色实际可编辑模型、导出、导回和变形检查均未验收。"
+        },
+        {
+          "label": "正式园林接入",
+          "state": "not_tested",
+          "detail": "此任务为独立角色资产，尚未接入正式场景。"
+        },
+        {
+          "label": "人体独立模型回导",
+          "state": "pass",
+          "detail": "115个独立网格实际导回115/115；修复后零退化面、零负体积。"
+        },
+        {
+          "label": "首轮独立美术审查",
+          "state": "fail",
+          "detail": "真实分件首轮未达到电影级，正在进行修复迭代；整角未验收。"
         }
       ]
     }
@@ -545,20 +587,21 @@
       "projects": [
         "garden",
         "finance",
-        "command"
+        "command",
+        "modeling"
       ],
       "primaryProject": "command",
-      "state": "completed",
-      "task": "跨项目调度与真实交付核验",
-      "summary": "园林独立资产与总方案、研究平台独立源码和验收材料已完成交接。历史六执行角色任务证据保留，当前在线未核实。",
+      "state": "running",
+      "task": "三团队职责规划与真实证据核验",
+      "summary": "三团队规划名册正式上线、已核实人体独立交付与当前角色制作及验证；整角最终验收仍待真实证据。",
       "evidence": [
         "核对六个执行职责",
         "线上状态源及筛选实际验证",
         "原项目保持不变"
       ],
-      "next": "等待正式工程实测或新任务；研究平台待视觉审核。",
+      "next": "继续协调建模与独立实测，正式场景不修改。",
       "blocker": "",
-      "observedAt": "2026-12-31T12:05:54+08:00",
+      "observedAt": "2026-12-31T17:54:23+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -575,6 +618,231 @@
           "label": "16岗位覆盖部署",
           "state": "pass",
           "detail": "真实候选与独立验收通过，已部署原站点并核实公开仓库HTML及数据准确。"
+        },
+        {
+          "label": "新增建模职责规划",
+          "state": "pass",
+          "detail": "原岗位及历史保留、36规划岗位实际线上核实。"
+        }
+      ]
+    },
+    {
+      "key": "model-head",
+      "name": "角色头部造型组",
+      "discipline": "头部 · 面具 · 斗笠 · 发束",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "头部、面具、斗笠和发饰独立制作",
+      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。"
+      ],
+      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "实际职责分工",
+          "state": "running",
+          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+        },
+        {
+          "label": "本模块实际交付检查",
+          "state": "not_tested",
+          "detail": "尚未核实最终产物和实测验收。"
+        }
+      ]
+    },
+    {
+      "key": "model-body",
+      "name": "角色人体造型组",
+      "discipline": "人体 · 手套 · 靴腿",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "not_tested",
+      "task": "人体比例、基础人体、手套、腿甲和靴的独立制作",
+      "summary": "人体独立分件已真实交付：115个可编辑网格、25902顶点、27124面、10材质、2嵌入法线纹理。完整角色未测；本轮执行者当前不再可见。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。",
+        "115个GLB网格实际导回115/115，修复后零退化面、零负体积，独立预览渲染完成。"
+      ],
+      "next": "待整体角色拼装及独立全身验收。",
+      "blocker": "本轮实时列表未显示此执行者，当前在线状态未核实；保留此前独立交付结果。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "实际人体独立分件与回导",
+          "state": "pass",
+          "detail": "真实115个网格导回115/115；修复后零退化面、零负体积。实际独立预览完成。"
+        },
+        {
+          "label": "正式整角及实际在线",
+          "state": "not_tested",
+          "detail": "完整角色未测，当前执行者在线情况未核实。"
+        }
+      ]
+    },
+    {
+      "key": "model-costume",
+      "name": "角色衣装造型组",
+      "discipline": "长袍 · 披肩 · 布料",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "长袍、披肩及布料独立制作",
+      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。"
+      ],
+      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "实际职责分工",
+          "state": "running",
+          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+        },
+        {
+          "label": "本模块实际交付检查",
+          "state": "not_tested",
+          "detail": "尚未核实最终产物和实测验收。"
+        }
+      ]
+    },
+    {
+      "key": "model-armor",
+      "name": "角色札甲造型组",
+      "discipline": "札甲 · 护腕 · 腰饰 · 道具视觉",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "札甲、护腕、腰带挂饰和装饰性道具视觉制作",
+      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。"
+      ],
+      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "实际职责分工",
+          "state": "running",
+          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+        },
+        {
+          "label": "本模块实际交付检查",
+          "state": "not_tested",
+          "detail": "尚未核实最终产物和实测验收。"
+        }
+      ]
+    },
+    {
+      "key": "model-integrator",
+      "name": "角色整合验证组",
+      "discipline": "骨骼 · 渲染 · 导出验证",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "骨骼、真实渲染、导出和回导验证；LOD及动画尚处准备",
+      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。"
+      ],
+      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "实际职责分工",
+          "state": "running",
+          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+        },
+        {
+          "label": "本模块实际交付检查",
+          "state": "not_tested",
+          "detail": "尚未核实最终产物和实测验收。"
+        }
+      ]
+    },
+    {
+      "key": "model-command",
+      "name": "指挥中心扩展组",
+      "discipline": "脱敏名册 · 页面校验",
+      "projects": [
+        "modeling",
+        "command"
+      ],
+      "primaryProject": "command",
+      "state": "completed",
+      "task": "扩展36规划岗位、第四个项目及实际状态校验",
+      "summary": "原指挥中心第三版正式发布，在线核实36/36规划岗位、三个团队8/8/20、四个项目、原31条历史保留。真实桌面筛选、岗位详情与执行统计分离已验证。",
+      "evidence": [
+        "本批真实执行职责与任务分工已核实。",
+        "正式部署返回成功，在线页面实际36/36岗位，4项目，32历史记录。预览实际筛选、弹窗、重置及执行统计分离通过。"
+      ],
+      "next": "保持定时或后续真实快照维护；不宣称实时在线追踪。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "36岗位名册与部署",
+          "state": "pass",
+          "detail": "正式站第三版部署成功，实际在线验证36/36席、8/8/20分组与4项目。"
+        },
+        {
+          "label": "真实桌面筛选与岗位详情",
+          "state": "pass",
+          "detail": "新增建模筛选、岗位详情、未分配提示、执行统计与重置实际验证通过。"
+        }
+      ]
+    },
+    {
+      "key": "model-art-audit",
+      "name": "角色独立美术审查组",
+      "discipline": "独立视觉 · 迭代反馈",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "实际审查四组分件及完整角色正侧背视图",
+      "summary": "首轮对独立分件视觉审查已指出电影级门槛不足，提出面具轮廓、肩甲筒状感、衣纹密度等实际修复项；当前迭代审查中。",
+      "evidence": [
+        "首轮实际分件审图拒绝作为电影级交付，提出具体形体修复意见。"
+      ],
+      "next": "针对实际修复前后图与整角正侧背独立验收。",
+      "blocker": "完整角色模型尚未验收。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "首轮电影级视觉门槛",
+          "state": "fail",
+          "detail": "初版面具造型粗、肩甲筒状、衣纹稀疏，未达电影级；保留此真实失败记录。"
+        },
+        {
+          "label": "视觉修复复验",
+          "state": "running",
+          "detail": "实际分件和完整角色正侧背审查正在推进。"
         }
       ]
     },
@@ -977,6 +1245,522 @@
           "detail": "项目已有213项技术和12项独立检查通过，当前岗位在线状态未核实。"
         }
       ]
+    },
+    {
+      "key": "seat-modeling-director",
+      "name": "角色建模总监",
+      "discipline": "未独立分配",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "not_tested",
+      "task": "统一角色轮廓、风格和交付验收",
+      "summary": "此项为规划职责；未核实对应实际执行分工或验收结果。",
+      "evidence": [],
+      "next": "待实际分配后，根据模型及检查证据更新。",
+      "blocker": "尚无可核实的独立职责执行记录。",
+      "observedAt": "2026-12-31T17:49:29+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "目前仅规划职责，无可核实的独立执行或验收证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-reference",
+      "name": "参考与比例负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "not_tested",
+      "task": "核实多角度参考、身高和人体比例",
+      "summary": "此项为规划职责；未核实对应实际执行分工或验收结果。",
+      "evidence": [],
+      "next": "待实际分配后，根据模型及检查证据更新。",
+      "blocker": "尚无可核实的独立职责执行记录。",
+      "observedAt": "2026-12-31T17:49:29+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "目前仅规划职责，无可核实的独立执行或验收证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-topology",
+      "name": "拓扑与网格负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "not_tested",
+      "task": "角色拓扑、关节变形和网格质量",
+      "summary": "此项为规划职责；未核实对应实际执行分工或验收结果。",
+      "evidence": [],
+      "next": "待实际分配后，根据模型及检查证据更新。",
+      "blocker": "尚无可核实的独立职责执行记录。",
+      "observedAt": "2026-12-31T17:49:29+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "目前仅规划职责，无可核实的独立执行或验收证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-body",
+      "name": "人体与躯干负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "completed",
+      "task": "人体基础体块、四肢结构和手部造型",
+      "summary": "人体与靴腿独立制作结果已验证保留，正式完整角色尚未完成。",
+      "evidence": [
+        "本批实际职责分工已核实：角色人体造型组。",
+        "独立人体制作组实际115网格及GLB回导115/115，真实预览渲染通过。"
+      ],
+      "next": "整体角色拼装后验收实际效果。",
+      "blocker": "完整角色未测。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "pass",
+          "detail": "人体与靴腿独立制作结果已验证保留，正式完整角色尚未完成。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-head",
+      "name": "头部造型负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "面部基础结构及面具适配",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色头部造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-mask",
+      "name": "雕纹面具负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "面具轮廓、雕纹与材质",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色头部造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-hat",
+      "name": "斗笠负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "斗笠形状、编织纹理与结构",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色头部造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-hair",
+      "name": "发束负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "发束层次、轮廓和可编辑结构",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色头部造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-robe",
+      "name": "长袍负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "长袍剪裁、褶皱、纹理和层次",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色衣装造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-mantle",
+      "name": "披肩负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "披肩与肩部衣料结构",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色衣装造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-armor",
+      "name": "札甲负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "盔甲部件、纹饰与叠层结构",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色札甲造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-bracers",
+      "name": "护腕负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "护腕、手套与手臂防护造型",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色札甲造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-boots",
+      "name": "靴与腿甲负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "completed",
+      "task": "靴形、腿甲和关节间隙",
+      "summary": "人体与靴腿独立制作结果已验证保留，正式完整角色尚未完成。",
+      "evidence": [
+        "本批实际职责分工已核实：角色人体造型组。",
+        "独立人体制作组实际115网格及GLB回导115/115，真实预览渲染通过。"
+      ],
+      "next": "整体角色拼装后验收实际效果。",
+      "blocker": "完整角色未测。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "pass",
+          "detail": "人体与靴腿独立制作结果已验证保留，正式完整角色尚未完成。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-belt",
+      "name": "腰带与挂饰负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "腰带、束带、挂饰与丝绳造型",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色札甲造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-props",
+      "name": "角色道具视觉负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "腰间装饰性道具外观和挂点",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色札甲造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-pbr",
+      "name": "PBR材质负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "布料、金属、皮革与纹理材质",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色衣装造型组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-lod",
+      "name": "LOD与性能负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "waiting",
+      "task": "高低档模型及实时资源预算",
+      "summary": "已由实际整合职责覆盖准备阶段，尚未执行最终模型优化或动画验收。",
+      "evidence": [
+        "本批实际职责分工已核实：角色整合验证组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "等待模型及骨骼整合后继续。",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "waiting",
+          "detail": "已由实际整合职责覆盖准备阶段，尚未执行最终模型优化或动画验收。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-rig",
+      "name": "骨骼绑定负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "骨骼、权重和关节变形",
+      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "evidence": [
+        "本批实际职责分工已核实：角色整合验证组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-animation",
+      "name": "动画与姿态负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "waiting",
+      "task": "待机姿态、行走与衣料动态规划",
+      "summary": "已由实际整合职责覆盖准备阶段，尚未执行最终模型优化或动画验收。",
+      "evidence": [
+        "本批实际职责分工已核实：角色整合验证组。"
+      ],
+      "next": "提交独立产物及可核验测试，再确认实际交付。",
+      "blocker": "等待模型及骨骼整合后继续。",
+      "observedAt": "2026-12-31T17:51:09+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "waiting",
+          "detail": "已由实际整合职责覆盖准备阶段，尚未执行最终模型优化或动画验收。"
+        }
+      ]
+    },
+    {
+      "key": "seat-modeling-qa",
+      "name": "角色独立QA负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "实际模型、材质、导出和导回独立验收",
+      "summary": "已由实际独立美术审查职责覆盖首轮视觉审核，完整技术与模型验收仍待证据。",
+      "evidence": [
+        "独立美术审查组正在审查真实分件；首轮不通过问题保留。"
+      ],
+      "next": "独立审查实际修复后视图与完整角色；技术验收另行验证。",
+      "blocker": "完整角色未验收。",
+      "observedAt": "2026-12-31T17:54:23+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "已由实际独立美术审查职责覆盖首轮视觉审核，完整技术与模型验收仍待证据。"
+        }
+      ]
     }
   ],
   "events": [
@@ -1258,6 +2042,42 @@
       "title": "本轮项目协调结项",
       "detail": "两项目独立交付核实，保留视觉待审、正式工程未测及执行角色当前在线未核实；定时核验本轮结束。",
       "observedAt": "2026-12-31T12:05:54+08:00"
+    },
+    {
+      "key": "modeling-roster-expansion-20261231",
+      "project": "modeling",
+      "role": "coordination",
+      "state": "running",
+      "title": "角色建模团队20规划职责建立",
+      "detail": "新增20个建模规划岗位，原16个及历史记录保留。四个实际制作组及整合验证组已分工，任务完成需真实交付证据。",
+      "observedAt": "2026-12-31T17:51:09+08:00"
+    },
+    {
+      "key": "model-body-independent-delivery",
+      "project": "modeling",
+      "role": "model-body",
+      "state": "completed",
+      "title": "独立人体分件交付完成",
+      "detail": "真实115个网格与导回115/115，修复后零退化面及负体积；完整角色尚未验收。",
+      "observedAt": "2026-12-31T17:54:23+08:00"
+    },
+    {
+      "key": "model-art-first-review",
+      "project": "modeling",
+      "role": "model-art-audit",
+      "state": "failed",
+      "title": "首轮独立美术审查未达电影级",
+      "detail": "实际分件发现面具形体、肩甲筒状及衣纹密度等不足，保留失败记录并继续复验。",
+      "observedAt": "2026-12-31T17:54:23+08:00"
+    },
+    {
+      "key": "command-roster36-deployment",
+      "project": "command",
+      "role": "model-command",
+      "state": "completed",
+      "title": "三团队36规划岗位正式上线",
+      "detail": "正式站第三版发布成功，实际桌面页面验证8+8+20规划岗位、4项目及旧历史；执行职责与岗位分离。",
+      "observedAt": "2026-12-31T17:54:23+08:00"
     }
   ]
 }

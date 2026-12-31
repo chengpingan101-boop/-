@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-31T17:57:19+08:00",
+  "snapshotAt": "2026-12-31T18:03:07+08:00",
   "staleAfterMinutes": 60,
-  "snapshotNote": "17:57:19核实：36规划席位独立统计。头部、衣装、整合、独立美术与WebGL验收实际执行中；人体及札甲独立完成证据保留，当前两执行者不再可见。指挥中心已上线，固定源缓存修复中。",
+  "snapshotNote": "18:03:07核实：三团队总72规划席（26+26+20），新增职责不冒称在线。真实研究迭代与脸部精雕已分工；头、衣、人体、札甲独立交付证据保留，整角未完成。",
   "projects": [
     {
       "key": "garden",
@@ -65,11 +65,11 @@
       "key": "finance",
       "name": "研究平台",
       "shortName": "研究平台",
-      "state": "waiting",
-      "phase": "独立交付完成 · 待审核",
-      "summary": "独立研究模块技术检查已通过，完整源码和验收材料已私下交付；原主站与主分支不变。",
-      "next": "等待视觉审核确认后再决定独立分支发布；未确认前不发布。",
-      "observedAt": "2026-12-31T12:05:54+08:00",
+      "state": "running",
+      "phase": "独立研究模块下一版迭代",
+      "summary": "既有技术检查和独立源码交付历史保留；已实际启动下一版独立研究模块设计、开发和回归。尚无新版本成果；原站与主分支保持不变。",
+      "next": "真实独立候选视觉与完整回归验收后再提交审核，不覆盖正式主站。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "checks": [
         {
           "label": "技术与独立检查",
@@ -85,6 +85,11 @@
           "label": "正式发布",
           "state": "waiting",
           "detail": "尚未确认发布；既有主分支不变。"
+        },
+        {
+          "label": "下一版独立迭代",
+          "state": "running",
+          "detail": "真实设计、开发与回归职责已启动；新版实际成果与用户视觉审核未完成。"
         }
       ]
     },
@@ -93,10 +98,10 @@
       "name": "指挥中心",
       "shortName": "指挥中心",
       "state": "running",
-      "phase": "36岗位上线 · 公开源缓存修复",
-      "summary": "第三版正式上线且36/36岗位已验证；固定raw真实返回旧缓存状态，同源备用文件正常显示。正在验证同仓公开API备用读取。",
-      "next": "恢复及时获取已写入的公开快照；继续保留失败及修复证据。",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "phase": "三团队72规划岗位扩展",
+      "summary": "已上线的36岗位与旧历史保留，园林、研究各新增18专业职责，三队26+26+20。实际执行职责单独记录。",
+      "next": "核验72席名册、团队独立筛选与搜索以及线上最新备用快照。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "checks": [
         {
           "label": "状态数据校验",
@@ -132,6 +137,11 @@
           "label": "固定公开状态源缓存",
           "state": "fail",
           "detail": "固定raw返回旧12:05:54，站端正确拒绝旧状态。正在补充同仓公开API作为安全备用源。"
+        },
+        {
+          "label": "72规划岗位名册扩展",
+          "state": "running",
+          "detail": "正在扩展新增36专业规划岗位；部署与真实页面验收待完成。"
         }
       ]
     },
@@ -141,9 +151,9 @@
       "shortName": "角色建模",
       "state": "running",
       "phase": "角色参考整理 · 独立资产制作",
-      "summary": "人体和札甲独立制作成果已各自通过实测回导。头部、衣装、整合及独立美术与WebGL验收当前执行；完整整角和实机尚未通过。",
+      "summary": "人体、札甲、头部及衣装独立模型成果已有证据；实际独立脸部精雕、整合、美术、WebGL验证持续。脸部写实及整角遮挡尚未通过。",
       "next": "按实际分工推进几何、材质、骨骼绑定、GLB导出及独立实测。结束前不虚报完成。",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "checks": [
         {
           "label": "参考与角色建模职责",
@@ -174,6 +184,21 @@
           "label": "札甲独立精修回导",
           "state": "pass",
           "detail": "202个可编辑网格实际回导202/202，非流形及零面积为零；整角未测。"
+        },
+        {
+          "label": "头部独立回导",
+          "state": "pass",
+          "detail": "53/53 GLB、9贴图、14面具隐藏恢复测试通过；写实脸部待修。"
+        },
+        {
+          "label": "衣装独立交付",
+          "state": "pass",
+          "detail": "23网格、156872三角已交付；整角遮挡待修。"
+        },
+        {
+          "label": "整角遮挡与写实脸部",
+          "state": "fail",
+          "detail": "真实整角红护腕遮挡回归、脸部写实不足；当前开展修复复验。"
         }
       ]
     }
@@ -603,15 +628,15 @@
       "primaryProject": "command",
       "state": "running",
       "task": "三团队职责规划与真实证据核验",
-      "summary": "三团队规划名册正式上线、已核实人体独立交付与当前角色制作及验证；整角最终验收仍待真实证据。",
+      "summary": "已协调园林和研究新增专业岗位。原建模职责及已有真实交付保留，新增岗位不等于在线执行人数。",
       "evidence": [
         "核对六个执行职责",
         "线上状态源及筛选实际验证",
         "原项目保持不变"
       ],
-      "next": "继续协调建模与独立实测，正式场景不修改。",
+      "next": "协调实际研究与建模工作，按证据更新各项目与规划岗位。",
       "blocker": "",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -644,26 +669,32 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "not_tested",
       "task": "头部、面具、斗笠和发饰独立制作",
-      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "summary": "头部独立第四版真实GLB导回53/53、9贴图及14面具隐藏恢复测试；脸部写实仍未通过。当前执行者不在实时列表。",
       "evidence": [
-        "本批真实执行职责与任务分工已核实。"
+        "本批真实执行职责与任务分工已核实。",
+        "头部独立GLB导回53/53，9贴图，14面具隐藏恢复检查。"
       ],
-      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "next": "由独立脸部精雕组制作后续候选；保留原头部独立交付。",
+      "blocker": "当前执行者在线未核实；脸部写实标准未通过。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
-          "label": "实际职责分工",
-          "state": "running",
-          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+          "label": "头部独立导回与恢复",
+          "state": "pass",
+          "detail": "GLB53/53、9贴图与14面具隐藏恢复通过。"
         },
         {
-          "label": "本模块实际交付检查",
+          "label": "脸部写实美术门槛",
+          "state": "fail",
+          "detail": "真实脸部写实标准尚未通过，保留问题记录。"
+        },
+        {
+          "label": "本批实际在线",
           "state": "not_tested",
-          "detail": "尚未核实最终产物和实测验收。"
+          "detail": "本批列表未显示该执行者，历史交付证据保留。"
         }
       ]
     },
@@ -707,26 +738,32 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "not_tested",
       "task": "长袍、披肩及布料独立制作",
-      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "summary": "衣装独立第二版完成并报告23个网格、156872三角；整角红护腕遮挡仍需修复验收。本轮执行者不在实时列表。",
       "evidence": [
-        "本批真实执行职责与任务分工已核实。"
+        "本批真实执行职责与任务分工已核实。",
+        "独立衣装23个实际网格与156872三角交付，完整整角遮挡待修。"
       ],
-      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "next": "保留独立源，整体穿插修复后验收。",
+      "blocker": "当前在线未核实，整角遮挡仍待修复。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
-          "label": "实际职责分工",
-          "state": "running",
-          "detail": "本批实际执行记录已核实；不把制作进度当作结果验收。"
+          "label": "衣装独立模型",
+          "state": "pass",
+          "detail": "已交付真实23网格、156872三角。"
         },
         {
-          "label": "本模块实际交付检查",
+          "label": "整角遮挡回归",
+          "state": "fail",
+          "detail": "红护腕遮挡仍需修复，完整整角未验收。"
+        },
+        {
+          "label": "本批实际在线",
           "state": "not_tested",
-          "detail": "尚未核实最终产物和实测验收。"
+          "detail": "当前执行者未在列表，历史独立交付证据保留。"
         }
       ]
     },
@@ -777,13 +814,14 @@
       "primaryProject": "modeling",
       "state": "running",
       "task": "骨骼、真实渲染、导出和回导验证；LOD及动画尚处准备",
-      "summary": "实际任务分工已核实，当前执行中；本轮未核实模型交付及最终验收。",
+      "summary": "人体裤根独立中立候选已实际修复，但整角红护腕遮挡回归仍待修复；实际整合验证当前继续。",
       "evidence": [
-        "本批真实执行职责与任务分工已核实。"
+        "本批真实执行职责与任务分工已核实。",
+        "裤根中立候选已完成真实修复；整角红护腕遮挡回归仍有问题。"
       ],
-      "next": "提交独立产物和实际验收证据，确认可编辑及真实导出。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "next": "修复遮挡和整角穿插，完成真实渲染与导回验证。",
+      "blocker": "完整整角遮挡回归未过。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -795,6 +833,11 @@
           "label": "本模块实际交付检查",
           "state": "not_tested",
           "detail": "尚未核实最终产物和实测验收。"
+        },
+        {
+          "label": "整角红护腕遮挡",
+          "state": "fail",
+          "detail": "真实整角出现遮挡回归，正在修复，尚未验收。"
         }
       ]
     },
@@ -808,16 +851,16 @@
       ],
       "primaryProject": "command",
       "state": "running",
-      "task": "扩展36规划岗位、第四个项目及实际状态校验",
-      "summary": "第三版正式网站36/36岗位已上线；真实公开固定源返回旧快照，正在修复为同一公开文件的安全备用读取。",
+      "task": "72规划岗位与分组筛选独立扩展",
+      "summary": "原36岗位已正式部署并完成真实页面验证；根据新增要求继续拓展72岗位。",
       "evidence": [
         "本批真实执行职责与任务分工已核实。",
         "正式部署返回成功，在线页面实际36/36岗位，4项目，32历史记录。预览实际筛选、弹窗、重置及执行统计分离通过。",
         "直接读取固定raw确认仍是旧12:05:54状态；同仓公开API实际返回正确最新blob内容。"
       ],
-      "next": "核验同仓公开API备用读取、旧快照拒绝与真实线上更新。",
+      "next": "完成新的名册、筛选搜索、状态校验及真实线上发布。",
       "blocker": "",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -834,6 +877,11 @@
           "label": "固定公开源缓存",
           "state": "fail",
           "detail": "真实固定raw返回旧状态，本页已安全回退；修复备用读取仍待验证。"
+        },
+        {
+          "label": "新增36专业岗位扩展",
+          "state": "running",
+          "detail": "新增园林18、研究18规划职责，正在独立核实页面与状态规范。"
         }
       ]
     },
@@ -853,7 +901,7 @@
       ],
       "next": "针对实际修复前后图与整角正侧背独立验收。",
       "blocker": "完整角色模型尚未验收。",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -884,7 +932,7 @@
       ],
       "next": "真实测试角色加载、动画与资源回收，逐项记录通过、失败或未测试。",
       "blocker": "等待完整模型产物供实际浏览器验证。",
-      "observedAt": "2026-12-31T17:57:19+08:00",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
@@ -896,6 +944,58 @@
           "label": "真实场景和设备性能",
           "state": "not_tested",
           "detail": "独立浏览器验证与实际设备、正式园林接入不是同一验收。"
+        }
+      ]
+    },
+    {
+      "key": "finance-iteration",
+      "name": "研究平台独立迭代组",
+      "discipline": "产品设计 · 软件开发 · 回归",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "running",
+      "task": "在原独立研究工作台基础上继续设计、开发及回归验证",
+      "summary": "本批独立迭代实际工作开始。旧225项检查与交付成果保留，未形成新版本验收结果。既有主分支未修改。",
+      "evidence": [
+        "实际独立设计、开发与回归职责已核实分配。"
+      ],
+      "next": "提交独立候选、真实视觉和功能回归证据，等待审核。",
+      "blocker": "原站不得覆盖；新版本未经确认不得公开发布。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "真实迭代任务分配",
+          "state": "running",
+          "detail": "已启动独立候选设计及开发；暂未形成新版成果。"
+        }
+      ]
+    },
+    {
+      "key": "model-face",
+      "name": "角色脸部精雕组",
+      "discipline": "脸部造型 · 独立细节",
+      "projects": [
+        "modeling"
+      ],
+      "primaryProject": "modeling",
+      "state": "running",
+      "task": "在保留此前头部独立交付的前提下，研发写实脸部候选",
+      "summary": "脸部独立精雕任务已实际启动；前一版头部的真实独立导回已通过，但脸部美术门槛未过。新版精雕尚无验收结果。",
+      "evidence": [
+        "真实脸部独立候选任务分配已核实。"
+      ],
+      "next": "提交独立面部造型与同角度对照；不得覆盖已验收原头部。",
+      "blocker": "电影级真实脸部美术尚待实际复验。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "脸部精雕候选",
+          "state": "running",
+          "detail": "实际精雕职责当前执行，面部写实验收尚未完成。"
         }
       ]
     },
@@ -1230,48 +1330,52 @@
     {
       "key": "seat-finance-engineering",
       "name": "软件工程负责人",
-      "discipline": "未核实",
+      "discipline": "已分配对应职责",
       "projects": [
         "finance"
       ],
       "primaryProject": "finance",
-      "state": "not_tested",
+      "state": "running",
       "task": "架构与版本管理",
-      "summary": "独立模块候选已完成技术验收；原站不改，发布等待审核。",
-      "evidence": [],
-      "next": "在批准后核实独立版本交付",
-      "blocker": "无当前独立执行者记录",
-      "observedAt": "2026-12-31T12:05:54+08:00",
+      "summary": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。",
+      "evidence": [
+        "本批真实独立迭代职责已核实分配。"
+      ],
+      "next": "独立候选真实检查和用户审核后更新。",
+      "blocker": "新版本尚未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "not_tested",
-          "detail": "独立模块候选已完成技术验收；原站不改，发布等待审核。"
+          "state": "running",
+          "detail": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。"
         }
       ]
     },
     {
       "key": "seat-finance-product",
       "name": "产品与UI负责人",
-      "discipline": "未核实",
+      "discipline": "已分配对应职责",
       "projects": [
         "finance"
       ],
       "primaryProject": "finance",
-      "state": "not_tested",
+      "state": "running",
       "task": "界面美术与研究体验",
-      "summary": "当前独立模块界面仍待最终审核，不虚报满意度。",
-      "evidence": [],
-      "next": "等待审核确认界面",
-      "blocker": "无当前独立执行者记录",
-      "observedAt": "2026-12-31T12:05:54+08:00",
+      "summary": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。",
+      "evidence": [
+        "本批真实独立迭代职责已核实分配。"
+      ],
+      "next": "独立候选真实检查和用户审核后更新。",
+      "blocker": "新版本尚未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "not_tested",
-          "detail": "当前独立模块界面仍待最终审核，不虚报满意度。"
+          "state": "running",
+          "detail": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。"
         }
       ]
     },
@@ -1408,19 +1512,20 @@
       "primaryProject": "modeling",
       "state": "running",
       "task": "面部基础结构及面具适配",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立头部导回已通过，脸部写实未过；实际独立脸部精雕职责已启动。",
       "evidence": [
-        "本批实际职责分工已核实：角色头部造型组。"
+        "本批实际职责分工已核实：角色头部造型组。",
+        "真实头部GLB回导53/53；脸部独立精雕任务实际启动。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "保留原头部并验证新脸部候选。",
+      "blocker": "写实脸部验收待完成。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
           "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "detail": "独立头部导回已通过，脸部写实未过；实际独立脸部精雕职责已启动。"
         }
       ]
     },
@@ -1432,21 +1537,22 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "completed",
       "task": "面具轮廓、雕纹与材质",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。",
       "evidence": [
-        "本批实际职责分工已核实：角色头部造型组。"
+        "本批实际职责分工已核实：角色头部造型组。",
+        "头部独立第四版GLB导回53/53、9贴图及14面具隐藏恢复检查通过。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "与完整角色整合后再做实际视觉复验。",
+      "blocker": "整角和写实脸部未完成。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "state": "pass",
+          "detail": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。"
         }
       ]
     },
@@ -1458,21 +1564,22 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "completed",
       "task": "斗笠形状、编织纹理与结构",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。",
       "evidence": [
-        "本批实际职责分工已核实：角色头部造型组。"
+        "本批实际职责分工已核实：角色头部造型组。",
+        "头部独立第四版GLB导回53/53、9贴图及14面具隐藏恢复检查通过。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "与完整角色整合后再做实际视觉复验。",
+      "blocker": "整角和写实脸部未完成。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "state": "pass",
+          "detail": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。"
         }
       ]
     },
@@ -1484,21 +1591,22 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "completed",
       "task": "发束层次、轮廓和可编辑结构",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。",
       "evidence": [
-        "本批实际职责分工已核实：角色头部造型组。"
+        "本批实际职责分工已核实：角色头部造型组。",
+        "头部独立第四版GLB导回53/53、9贴图及14面具隐藏恢复检查通过。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "与完整角色整合后再做实际视觉复验。",
+      "blocker": "整角和写实脸部未完成。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "state": "pass",
+          "detail": "独立头部件已通过整组真实导回，整角和写实脸部仍待验收。"
         }
       ]
     },
@@ -1510,21 +1618,22 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "completed",
       "task": "长袍剪裁、褶皱、纹理和层次",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立衣装第二版交付已核实；整角穿插回归仍待修正。",
       "evidence": [
-        "本批实际职责分工已核实：角色衣装造型组。"
+        "本批实际职责分工已核实：角色衣装造型组。",
+        "独立衣装23个真实网格、156872三角已交付。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "验证整角姿态、遮挡及材质。",
+      "blocker": "整角穿插未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "state": "pass",
+          "detail": "独立衣装第二版交付已核实；整角穿插回归仍待修正。"
         }
       ]
     },
@@ -1536,21 +1645,22 @@
         "modeling"
       ],
       "primaryProject": "modeling",
-      "state": "running",
+      "state": "completed",
       "task": "披肩与肩部衣料结构",
-      "summary": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。",
+      "summary": "独立衣装第二版交付已核实；整角穿插回归仍待修正。",
       "evidence": [
-        "本批实际职责分工已核实：角色衣装造型组。"
+        "本批实际职责分工已核实：角色衣装造型组。",
+        "独立衣装23个真实网格、156872三角已交付。"
       ],
-      "next": "提交独立产物及可核验测试，再确认实际交付。",
-      "blocker": "",
-      "observedAt": "2026-12-31T17:51:09+08:00",
+      "next": "验证整角姿态、遮挡及材质。",
+      "blocker": "整角穿插未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
       "lastUpdateAt": null,
       "checks": [
         {
           "label": "岗位实际证据与边界",
-          "state": "running",
-          "detail": "已由实际制作或整合职责覆盖，当前制作中；不等于该岗位有独立在线代理。"
+          "state": "pass",
+          "detail": "独立衣装第二版交付已核实；整角穿插回归仍待修正。"
         }
       ]
     },
@@ -1817,6 +1927,872 @@
           "label": "岗位实际证据与边界",
           "state": "running",
           "detail": "实际独立美术与WebGL技术检查职责共同覆盖；整角视觉与完整浏览器技术验收尚未完成。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-layout",
+      "name": "园林空间与游线负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "组织空间序列、借景、框景及场景节点",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-botany",
+      "name": "植被与古树负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "植物识别、生长形态及季节变体",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-water",
+      "name": "水体几何与水岸负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "水体轮廓、水位、岸线衔接与真实尺度",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-reflection",
+      "name": "水面反射与波纹负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "环境反射、涟漪、水波和边界测试",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-lighting",
+      "name": "影视灯光负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "昼夜光照、灯笼灯光、月光与曝光一致性",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-weather",
+      "name": "天气系统负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "天气切换、雨雾和光照联动",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-snow",
+      "name": "积雪与粒子负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "雪景粒子、积雪层次及资源控制",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-collision",
+      "name": "碰撞与漫游负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "通行路径、碰撞边界、相机移动安全",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-streaming",
+      "name": "场景LOD与加载负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "多档模型、分区加载和资源释放",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-textures",
+      "name": "建筑材质纹理负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "木纹、石纹、屋瓦与PBR一致性",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-carvings",
+      "name": "木构与雕饰精修负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "窗格、榫卯、屋檐和雕饰语义精修",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-bridgebank",
+      "name": "桥梁与驳岸负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "桥面净空、栏石与水岸相接",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-rocks",
+      "name": "山石与地形负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "太湖石、坡地、岩石和景观地形",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-furnishings",
+      "name": "陈设与家具负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "书斋陈设、家具比例和独立可编辑部件",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-culture-sources",
+      "name": "园林文史考据负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "核实诗文、建筑命名及来源记录",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-camera",
+      "name": "镜头与电影构图负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "实景机位、季节对照和画面构图",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-interaction",
+      "name": "无障碍交互测试负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "漫游控制、键盘操作、界面可读性",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-garden-asset-pipeline",
+      "name": "模型交接与版本负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "garden"
+      ],
+      "primaryProject": "garden",
+      "state": "not_tested",
+      "task": "文件清单、导出回导、哈希与安全回退",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-source-ingestion",
+      "name": "公开资料接入负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "来源接入、数据采集边界和更新时间",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-report-extract",
+      "name": "财报解析负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "报告表格抽取与原始报表留痕",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-unit-normalize",
+      "name": "数据单位标准化负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "金额币种、单位换算及异常校验",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-accounting",
+      "name": "财务口径复核负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "企业财务指标定义、勾稽和口径核对",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-industry",
+      "name": "产业链研究负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "行业结构、上下游和企业竞争要素",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-evidence",
+      "name": "证据链与反证负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "证据出处、待核验项、反证及复核日期",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-valuation",
+      "name": "估值模型负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "模型假设及可解释的估值计算",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-sensitivity",
+      "name": "敏感性情景负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "关键参数、假设变化和情景对照",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-cashstress",
+      "name": "现金流压力测试负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "现金流、负债及流动性压力模拟",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-portfolio",
+      "name": "组合风险模拟负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "组合损失、集中度与情景风险解释",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-backtest",
+      "name": "回测可复现负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "无未来数据、样本边界和回测重现",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-integrity",
+      "name": "数据完整性负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "缺失值、数据一致性及演示事实区分",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-security",
+      "name": "隐私与安全验证负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "数据隔离、异常输入和安全边界",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-accessibility",
+      "name": "可访问性质量负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "颜色对比、键盘焦点和可读性核验",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-mobile",
+      "name": "移动端交互负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "小屏布局、触控、首屏信息层级优化",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-dataviz",
+      "name": "信息图谱负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "证据图谱、数据可视化和研究路径",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-regression",
+      "name": "自动化回归负责人",
+      "discipline": "已分配对应职责",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "running",
+      "task": "真实功能、数据与视觉回归测试",
+      "summary": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。",
+      "evidence": [
+        "本批真实独立迭代职责已核实分配。"
+      ],
+      "next": "独立候选真实检查和用户审核后更新。",
+      "blocker": "新版本尚未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "running",
+          "detail": "当前由同一真实研究平台迭代组覆盖对应设计、开发或回归职责；不增加独立实际执行者，尚无新版验收结果。"
+        }
+      ]
+    },
+    {
+      "key": "seat-finance-packaging",
+      "name": "独立模块发布交接负责人",
+      "discipline": "未独立分配",
+      "projects": [
+        "finance"
+      ],
+      "primaryProject": "finance",
+      "state": "not_tested",
+      "task": "源码差异、验证包、独立版本和回退",
+      "summary": "新增专业规划职责，目前没有可核实的独立任务分配或交付验收。",
+      "evidence": [],
+      "next": "根据真实分工和独立验收证据再更新。",
+      "blocker": "当前无可核实的独立执行者记录。",
+      "observedAt": "2026-12-31T18:03:07+08:00",
+      "lastUpdateAt": null,
+      "checks": [
+        {
+          "label": "岗位实际证据与边界",
+          "state": "not_tested",
+          "detail": "当前仅规划职责；未核实独立分配、执行和交付证据。"
         }
       ]
     }
@@ -2163,6 +3139,51 @@
       "title": "固定公开源返回旧快照",
       "detail": "浏览器真实读取旧12:05:54状态；站端拒绝旧值并安全回退。正在验证同仓公开API备用读取。",
       "observedAt": "2026-12-31T17:57:19+08:00"
+    },
+    {
+      "key": "garden-finance-roster-72-expansion",
+      "project": "command",
+      "role": "model-command",
+      "state": "running",
+      "title": "园林与研究各新增18规划职责",
+      "detail": "三团队规划席总72（26+26+20），原36席与历史记录保留；新增职责不推断实际在线。",
+      "observedAt": "2026-12-31T18:03:07+08:00"
+    },
+    {
+      "key": "finance-next-candidate-start",
+      "project": "finance",
+      "role": "finance-iteration",
+      "state": "running",
+      "title": "研究平台独立候选迭代启动",
+      "detail": "实际独立设计、软件开发与回归职责已启动；既有主分支保持，新版尚未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00"
+    },
+    {
+      "key": "model-head-independent-delivery",
+      "project": "modeling",
+      "role": "model-head",
+      "state": "completed",
+      "title": "头部独立版本导回通过",
+      "detail": "真实GLB53/53、9贴图、14面具隐藏恢复通过；写实脸部未通过。",
+      "observedAt": "2026-12-31T18:03:07+08:00"
+    },
+    {
+      "key": "model-costume-independent-delivery",
+      "project": "modeling",
+      "role": "model-costume",
+      "state": "completed",
+      "title": "衣装独立第二版交付",
+      "detail": "23个实际网格、156872三角；整角红护腕遮挡待修。",
+      "observedAt": "2026-12-31T18:03:07+08:00"
+    },
+    {
+      "key": "model-face-refinement-start",
+      "project": "modeling",
+      "role": "model-face",
+      "state": "running",
+      "title": "独立写实脸部精雕任务启动",
+      "detail": "保留原头部独立交付，实际脸部精雕候选任务已开始；写实门槛尚未验收。",
+      "observedAt": "2026-12-31T18:03:07+08:00"
     }
   ]
 }
